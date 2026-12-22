@@ -1008,7 +1008,7 @@ def table_doc(marks):
 
 
 # The Reader's Edition: its number (raise it for each release) and who prepared it
-EDITION, EDITION_YEAR, EDITOR = "1.1", "2026", "Daniel Stout II"
+EDITION, EDITION_YEAR, EDITOR = "1.2", "2026", "Daniel Stout II"
 REPO = "https://github.com/djstout/tertium-organum"
 
 
