@@ -20,7 +20,8 @@ Written by `scripts/find_italics.py` from the slant of each word on the scan (`s
 | 18 | 2 | Tertium Organum | |
 | 18 | 2 | consciousness | |
 | 18 | 8 | consciousness | |
-| 19 | 1 | June | |
+| 19 | 1 | June | drop |
+| 19 | 1 | June 1921 | keep |
 | 19 | 1 | Man the Square | |
 | 19 | 1 | the thoughts | |
 | 19 | 2 | words | |
@@ -42,7 +43,8 @@ Written by `scripts/find_italics.py` from the slant of each word on the scan (`s
 | 25 | 1 | logic of intuition—“Tertium | |
 | 25 | 1 | nou-menal | |
 | 26 | 1 | Fear not the new generalization | |
-| 27 | 1 | January | |
+| 27 | 1 | January | drop |
+| 27 | 1 | January 31, 1922 | keep |
 | 31 | 1 | given | |
 | 31 | 1 | nothing | |
 | 31 | 1 | the things sought for | |
@@ -494,7 +496,8 @@ Written by `scripts/find_italics.py` from the slant of each word on the scan (`s
 | 91 | 1 | like shadows | |
 | 91 | 1 | terra incognita | |
 | 91 | 2 | quite separate | |
-| 92 | 1 | all values | |
+| 92 | 1 | all values | drop |
+| 92 | 1 | to revaluate all values | keep |
 | 92 | 1 | cease to be | |
 | 92 | 1 | illusion | |
 | 92 | 1 | spatially | |
@@ -632,17 +635,17 @@ Written by `scripts/find_italics.py` from the slant of each word on the scan (`s
 | 112 | 1 | how | |
 | 112 | 1 | logos | |
 | 112 | 1 | the logic | |
-| 113 | 1 | A is not Not-A | |
-| 113 | 1 | Everything is either A or Not-A | |
+| 113 | 1 | A is not Not-A | drop |
+| 113 | 1 | Everything is either A or Not-A | drop |
 | 113 | 1 | Novum | |
 | 113 | 1 | Organon | |
-| 113 | 1 | That which was A, will be A | |
+| 113 | 1 | That which was A, will be A | drop |
 | 113 | 1 | experiment | |
 | 113 | 1 | for observation | |
 | 113 | 1 | in time | |
 | 113 | 1 | reasoning | |
-| 113 | 2 | either A or Not-A | |
-| 113 | 3 | and | |
+| 113 | 2 | either A or Not-A | drop |
+| 113 | 3 | and | drop |
 | 114 | 1 | This house | |
 | 114 | 1 | a given object | |
 | 114 | 1 | categories | |
@@ -654,12 +657,12 @@ Written by `scripts/find_italics.py` from the slant of each word on the scan (`s
 | 114 | 3 | this | |
 | 115 | 1 | A is not Not-A | |
 | 115 | 1 | Not Not-A | |
-| 115 | 1 | That is that | |
-| 115 | 1 | That man is that man | |
-| 115 | 1 | This is not that | |
-| 115 | 1 | This is this | |
-| 115 | 1 | This man is not that man | |
-| 115 | 1 | This man is this man | |
+| 115 | 1 | That is that | drop |
+| 115 | 1 | That man is that man | drop |
+| 115 | 1 | This is not that | drop |
+| 115 | 1 | This is this | drop |
+| 115 | 1 | This man is not that man | drop |
+| 115 | 1 | This man is this man | drop |
 | 115 | 1 | has no time | |
 | 115 | 1 | manifold | |
 | 115 | 1 | receptive | |
@@ -1408,11 +1411,11 @@ Written by `scripts/find_italics.py` from the slant of each word on the scan (`s
 | 223 | 1 | psyche | |
 | 223 | 27 | the | |
 | 223 | 33 | the | |
-| 224 | 1 | I wait for a letter | |
-| 224 | 1 | I wish to eat | |
+| 224 | 1 | I wait for a letter | drop |
+| 224 | 1 | I wish to eat | drop |
 | 224 | 1 | co-ordination | |
 | 224 | 1 | psyche | |
-| 224 | 1 | read a newspaper | |
+| 224 | 1 | read a newspaper | drop |
 | 224 | 1 | the region of the | |
 | 224 | 2 | I wish | |
 | 225 | 1 | all is | |
@@ -2343,12 +2346,16 @@ Paragraphs set wholly in italic, by the words they begin with.
 | 56 | It is possible that four-dimensional space is the |
 | 65 | This new dimension satisfies all possible requirements of |
 | 95 | The axioms of a given geometry express the |
-| 113 | That which was Not-A, will be Not-A. |
+| 113 | A is A. |
+| 113 | That which was A, will be A. |
+| 115 | This is this. |
+| 115 | This man is this man. |
 | 142 | As above, so below. That which has been |
 | 149 | Time is involved in all spatial measurements.* We |
 | 150 | fining its kinematical form. Therefore our spatial measurements |
 | 150 | These new concepts are embodied by Minkowsky in |
 | 174 | "You will enter the light, but you will |
+| 224 | I wish to eat. |
 | 229 | Bain defines genius as the power of seeing |
 | 267 | (That which was Not-A will be Not-A.) |
 | 267 | Everything will be either A or Not-A. |

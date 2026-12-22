@@ -450,6 +450,12 @@ p.small-print {
   font-size: 0.88em;
   line-height: 1.45;
 }
+p.poem.first {
+  text-indent: 1.5em;
+}
+p.poem.stanza {
+  margin-top: 0.8em;
+}
 
 /* Tertium Organum */
 .book-subtitle {
@@ -478,6 +484,15 @@ p.display.roman {
 }
 p.cont {
   text-indent: 0;
+}
+p.verse {
+  text-indent: 0;
+  text-align: left;
+  margin: 0.6em 0 0.6em 2em;
+}
+span.verse-indent {
+  display: inline-block;
+  width: 1.2em;
 }
 h3.subheading {
   font-size: 0.95em;

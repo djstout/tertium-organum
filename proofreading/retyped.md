@@ -1,0 +1,295 @@
+# The edition and the sacred-texts transcription
+
+Written by `scripts/compare_retyped.py`: the edition compared word by word with the sacred-texts.com transcription of the same 1922 text. Check the first list against the scan: fix the edition in `PROOFREADING` in `scripts/build_epub.py`, or record the edition's word in `proofreading/book-errors.md` as `Retyped: word, p. N`.
+
+- The transcription and a reading of the scan disagree with the edition: **0**
+
+## The transcription and a reading of the scan disagree with the edition (0)
+
+_None._
+
+## Other differences (267)
+
+Slips in the transcription, its spellings, and misprints kept as printed: for reading, not clearing.
+
+- p. xiv (scan 18): edition `func tions`, transcription `functions` — of a complex of psychic *func tions* such other words as psyche
+- p. 3 (scan 23): edition `acount`, transcription `—` — receive its sharpest criticism on *acount* of the author's lesemajeste toward
+- p. 6 (scan 26): edition `theoreticial`, transcription `—` — already familiar to mathematicians and *theoreticial* physicists this generalization involves startling
+- p. 6 (scan 26): edition `quspensky`, transcription `ouspensky` — euclidian geometry and classical physics *quspensky* handles these new ideas in
+- p. 15 (scan 35): edition `the the`, transcription `—` — appertaining to things but just *the the* properties of our sensuous receptivity
+- p. 15 (scan 35): edition `repre sent`, transcription `represent` — are graphics by which we *repre sent* the world to ourselves projecting
+- p. 16 (scan 36): edition `standpont`, transcription `—` — eyes not from the human *standpont* in point of fact we
+- p. 17 (scan 37): edition `whch`, transcription `—` — contradiction to dogmatic idealism of *whch* berkeley was a representative according
+- p. 19 (scan 39): edition `ac cepts`, transcription `accepts` — does not accept them it *ac cepts* and considers them correct in
+- p. 21 (scan 41): edition `—`, transcription `paragraph continues` — that lie at their base *^* the foundation of all purely
+- p. 21 (scan 41): edition `—`, transcription `1` — is always operating with sensations *^* mach here calls attention to
+- p. 21 (scan 41): edition `do`, transcription `de` — a very important thing physicists *do* not consider it necessary to
+- p. 23 (scan 43): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com chapter ii` — exact science we do know *^* a new view of the
+- p. 25 (scan 45): edition `—`, transcription `1` — a space of four dimensions *^* it is possible to say
+- p. 26 (scan 46): edition `preceive`, transcription `—` — properties which we in substance *preceive* only by getting rid of
+- p. 30 (scan 50): edition `—`, transcription `paragraph continues` — will not hurt a stone *^* it is clear that the
+- p. 31 (scan 51): edition `—`, transcription `1` — to new characteristics of matter *^* but the formula defining space
+- p. 32 (scan 52): edition `—`, transcription `1` — even matter has been seen *^* this is irony which the
+- p. 32 (scan 52): edition `monastry`, transcription `—` — were wont to visit this *monastry* in great numbers transl in
+- p. 33 (scan 53): edition `perplexitv`, transcription `perplexity` — who looks at you in *perplexitv* knocks on the table with
+- p. 34 (scan 54): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com chapter iii` — approach the study of space *^* what may we learn about
+- p. 38 (scan 58): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com chapter iv` — to us incomprehensible fourdimensional bodies *^* in what direction may the
+- p. 38 (scan 58): edition `moveover`, transcription `—` — we call motion in time *moveover* we know that everything existing
+- p. 51 (scan 71): edition `—`, transcription `1` — two bodies of higher dimensions *^* hinton here expresses an unusually
+- p. 51 (scan 71): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com` — wide horizons of regions unexplored *^* hinton a new era of
+- p. 52 (scan 72): edition `—`, transcription `chapter v` — thought pp 52 56 57 *^* fourdimensional space temporal body linga
+- p. 53 (scan 73): edition `linga shariri`, transcription `lingashariri` — death this something is the *linga shariri* of hindu philosophy i e
+- p. 53 (scan 73): edition `linga sharira`, transcription `lingasharira` — to ourselves is not the *linga sharira* but if we try to
+- p. 53 (scan 73): edition `exended`, transcription `—` — manhood and senility as if *exended* in time when it will
+- p. 53 (scan 73): edition `linga sharira`, transcription `lingasharira` — when it will be the *linga sharira* form pertains to all things
+- p. 54 (scan 74): edition `linga sharira`, transcription `lingasharira` — before we never see the *linga sharira* we see always its parts
+- p. 55 (scan 75): edition `—`, transcription `1` — model of the left hand *^* but such an operation would
+- p. 55 (scan 75): edition `sep`, transcription `separated` — lying on a table are *sep* c h hinton a new
+- p. 56 (scan 76): edition `arated`, transcription `—` — era of thought p 44 *arated* one from another but by
+- p. 59 (scan 79): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com chapter vi` — than much that is measurable *^* methods of investigation of the
+- p. 59 (scan 79): edition `onedi mensional`, transcription `onedimensional` — of all these objects the *onedi mensional* being will perceive one point
+- p. 60 (scan 80): edition `chaacteristic`, transcription `—` — our world will be the *chaacteristic* peculiarity of the onedimensional world
+- p. 60 (scan 80): edition `par ticle`, transcription `particle` — imagine that this atom or *par ticle* of dust possesses a consciousness
+- p. 64 (scan 84): edition `itslf`, transcription `—` — of something independent depending upon *itslf* only animated this effect will
+- p. 66 (scan 86): edition `there fore`, transcription `therefore` — and the future in another *there fore* it will seem to him
+- p. 68 (scan 88): edition `he`, transcription `be` — his world provided indeed that *he* could hear us and understand
+- p. 70 (scan 90): edition `—`, transcription `1` — lines lying outside his space *^* returning to the plane being
+- p. 73 (scan 93): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com chapter vii` — apprehension of the threedimensional world *^* the impossibility of the mathematical
+- p. 73 (scan 93): edition `represent`, transcription `represents` — do the dimensions of space *represent* and why are there three
+- p. 74 (scan 94): edition `a 2`, transcription `a2` — to this line is called *a 2* and a cube the face
+- p. 74 (scan 94): edition `a 3`, transcription `a3` — to this square is called *a 3* this among other things gave
+- p. 74 (scan 94): edition `a 4`, transcription `a4` — theory of tesseracts fourdimensional solids *a 4* but this is pure fantasy
+- p. 74 (scan 94): edition `a 2`, transcription `a2` — square of it i e *a 2* and a segment of one
+- p. 74 (scan 94): edition `a 3`, transcription `a3` — millimetres will be the cube *a 3* how shall we understand that
+- p. 75 (scan 95): edition `—`, transcription `1` — again among the experienced sciences *^* which of these views is
+- p. 76 (scan 96): edition `geometrican`, transcription `—` — mind of lobachevsky as a *geometrican* was only a means for
+- p. 80 (scan 100): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com chapter viii` — which are known to us *^* our receptive apparatus sensation perception
+- p. 80 (scan 100): edition `sensa tions`, transcription `sensations` — out of the memories of *sensa tions* perceptions are compounded perceptions these
+- p. 81 (scan 101): edition `per ceptions`, transcription `perceptions` — the period of living by *per ceptions* but unless there be concepts
+- p. 83 (scan 103): edition `—`, transcription `1` — with comparatively little mental work *^* in our speech words express
+- p. 85 (scan 105): edition `faculity`, transcription `—` — possessing in addition to the *faculity* of feeling sensations the faculty
+- p. 86 (scan 106): edition `regard less`, transcription `regardless` — always in the same way *regard less* of their utility or futility
+- p. 88 (scan 108): edition `milleniums`, transcription `—` — pleasurepain during periods in which *milleniums* may be regarded as days
+- p. 90 (scan 110): edition `—`, transcription `paragraph continues` — class come not from man *^* himself but from the outside
+- p. 90 (scan 110): edition `—`, transcription `1` — actions i e conscious actions *^* appears to depend on something
+- p. 92 (scan 112): edition `—`, transcription `paragraph continues` — is not in the organs *^* the animal simply cannot of
+- p. 93 (scan 113): edition `formulae`, transcription `formula` — a or nota upon these *formulae* acknowledged or unacknowledged all our
+- p. 98 (scan 118): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com chapter ix` — us the evolution into superman *^* the receptivity of the world
+- p. 99 (scan 119): edition `—`, transcription `1` — are felt by the fingertips *^* in this connection there have
+- p. 101 (scan 121): edition `apearance`, transcription `—` — for it the properties and *apearance* of a surface and upon
+- p. 101 (scan 121): edition `cannot`, transcription `can not` — a surface and the animal *cannot* know it it accepts everything
+- p. 101 (scan 121): edition `power less`, transcription `powerless` — as it appears it is *power less* to correct the testimony of
+- p. 104 (scan 124): edition `phenonema`, transcription `—` — as a rule before new *phenonema* an animal is much more
+- p. 109 (scan 129): edition `bush`, transcription `hush` — by the bush because the *bush* unexpectedly turned and waved a
+- p. 109 (scan 129): edition `dimen sion`, transcription `dimension` — the region of the third *dimen sion* animals regard as transient things
+- p. 112 (scan 132): edition `mo tion`, transcription `motion` — certain space and that of *mo tion* upon this space or to
+- p. 114 (scan 134): edition `tem poral`, transcription `temporal` — as motion i e as *tem poral* phenomena the immobile angles and
+- p. 116 (scan 136): edition `psychologicial`, transcription `—` — some existence other than the *psychologicial* one what is the biological
+- p. 118 (scan 138): edition `—`, transcription `1` — those of the inorganic world *^* upon this basis it is
+- p. 121 (scan 141): edition `travers ing`, transcription `traversing` — upon its own axis thus *travers ing* minor cycles within a larger
+- p. 122 (scan 142): edition `preceeding`, transcription `—` — thousand years before in the *preceeding* decimillennium reproduced by the mysterious
+- p. 122 (scan 142): edition `whch`, transcription `—` — the expression of these relations *whch* are new to us and
+- p. 124 (scan 144): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com chapter xi` — of their value and meaning *^* science and the problem of
+- p. 125 (scan 145): edition `represenatives`, transcription `—` — tentatively science through its boldest *represenatives* in the last few decades
+- p. 125 (scan 145): edition `—`, transcription `1` — 1911 the second mendeleevskian convention *^* was opened by the address
+- p. 125 (scan 145): edition `approx`, transcription `approximating` — ideas of the fourth dimension *approx* a convention of russian scientists
+- p. 126 (scan 146): edition `imating`, transcription `—` — russian chemist prof mendeleeyeff transl *imating* those expressed by me in
+- p. 127 (scan 147): edition `seach`, transcription `—` — of scientific thought in its *seach* for the image of the
+- p. 128 (scan 148): edition `formulae`, transcription `formula` — the world with its fixed *formulae* had no sufficient flexibility to
+- p. 129 (scan 149): edition `—`, transcription `1` — involved in all spatial measurements *^* we cannot define the geometrical
+- p. 129 (scan 149): edition `de`, transcription `defining` — to us we are always *de* italicized by me p ouspensky
+- p. 130 (scan 150): edition `fining`, transcription `—` — italicized by me p ouspensky *fining* its kinematical form therefore our
+- p. 131 (scan 151): edition `fom`, transcription `—` — to half of the distance *fom* the sun to the nearest
+- p. 131 (scan 151): edition `i`, transcription `ii` — volume of the planetary sphere *i* think that this figure is
+- p. 133 (scan 153): edition `—`, transcription `paragraph continues` — probability of matter to which *^* prof oumoff referred matter i
+- p. 133 (scan 153): edition `—`, transcription `1` — illusion in an infinite world *^* among many attempts at the
+- p. 133 (scan 153): edition `circumbscribing`, transcription `—` — space and the greater circle *circumbscribing* the whole if it be
+- p. 135 (scan 155): edition `—`, transcription `1` — the book the fourth dimension *^* this mistake consists in the
+- p. 135 (scan 155): edition `moveover`, transcription `—` — especially those of jacob boehme *moveover* the method of objectlesson is
+- p. 135 (scan 155): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com` — which he deduced his conclusions *^* one of p d ouspensky's
+- p. 136 (scan 156): edition `—`, transcription `chapter xii` — p d ouspensky's books transl *^* analysis of phenomena what defines
+- p. 138 (scan 158): edition `formulae`, transcription `formula` — nor psychic phenomena in the *formulae* of physical phenomena and generally
+- p. 143 (scan 163): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com chapter xiii` — which studies phenomena is treading *^* the apparent and the hidden
+- p. 144 (scan 164): edition `book the`, transcription `bookthe` — of the contents of the *book the* noumenon of life if he
+- p. 146 (scan 166): edition `incomprehensible`, transcription `in comprehensible` — functions of a man are *incomprehensible* to the scientist studying him
+- p. 150 (scan 170): edition `he`, transcription `be` — feels that by his method *he* will never approach to the
+- p. 151 (scan 171): edition `—`, transcription `1` — the path by mabel collins *^* consider with me that the
+- p. 153 (scan 173): edition `threads sympathies`, transcription `threadssympathies` — of lying how many invisible *threads sympathies* antipathies interests bind this street
+- p. 153 (scan 173): edition `incom prehensibility`, transcription `incomprehensibility` — contained the cause of the *incom prehensibility* to man of the noumenal
+- p. 154 (scan 174): edition `forms`, transcription `foams` — the slightest change in the *forms* of our knowledge phenomena which
+- p. 154 (scan 174): edition `ap pear`, transcription `appear` — as entirely different phenomena which *ap pear* to us as complete and
+- p. 156 (scan 176): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com chapter xiv` — here but from over there *^* the voices of stones the
+- p. 160 (scan 180): edition `differ ence`, transcription `difference` — different wood he understands the *differ ence* between the stone from a
+- p. 162 (scan 182): edition `theosopnical`, transcription `theosophical` — to us thus says the *theosopnical* writer mabel collins the author
+- p. 162 (scan 182): edition `—`, transcription `1` — book vii of plato's republic *^* behold human beings living in
+- p. 166 (scan 186): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com chapter xv` — condition and state of being *^* occultism and love love and
+- p. 166 (scan 186): edition `—`, transcription `1` — drama of love and death *^* edward carpenter very well defines
+- p. 167 (scan 187): edition `—`, transcription `1` — his articles v v rosanoff *^* observes that all religions consist
+- p. 170 (scan 190): edition `neligible`, transcription `—` — may say that a merely *neligible* part of love's energy goes
+- p. 172 (scan 192): edition `—`, transcription `1` — their very existence is denied *^* in the majority of cases
+- p. 172 (scan 192): edition `—`, transcription `2` — mind the words of zarathustra *^* voluptuousness unto all hairshirted despisers
+- p. 176 (scan 196): edition `—`, transcription `chapter xvi` — a macmillan co new york *^* the phenomenal and the noumenal
+- p. 178 (scan 198): edition `—`, transcription `1` — given section of the world *^* next the expression section of
+- p. 178 (scan 198): edition `—`, transcription `p 179` — sections of the world the *^* world is one but the
+- p. 179 (scan 199): edition `and and`, transcription `—` — merely different aspects of one *and and* the same thing thus each
+- p. 180 (scan 200): edition `—`, transcription `paragraph continues` — the psyche in another man *^* that which is inaccessible to
+- p. 181 (scan 201): edition `—`, transcription `1` — the gigantic stagecoach over again *^* this is the way a
+- p. 181 (scan 201): edition `cat`, transcription `eat` — slept a cat well the *cat* is sleeping the girl reflected
+- p. 182 (scan 202): edition `un definable`, transcription `undefinable` — psyche is a phenomenon objectively *un definable* and at the same time
+- p. 183 (scan 203): edition `—`, transcription `1` — a part of it only *^* each of us is in
+- p. 183 (scan 203): edition `—`, transcription `2` — part of the self unmanifested *^* frederick myers essay on the
+- p. 183 (scan 203): edition `—`, transcription `p 184` — functions previously unknown and even *^* now but little investigated the
+- p. 188 (scan 208): edition `undertanding`, transcription `—` — dualism and no spark of *undertanding* of the world's unity ever
+- p. 190 (scan 210): edition `re ceptivity`, transcription `receptivity paragraph continues` — exists quite independently of our *re ceptivity* many things possess such souls
+- p. 191 (scan 211): edition `analo gies`, transcription `analogies` — the ability to discover new *analo gies* is the beginning of changes
+- p. 192 (scan 212): edition `indentifying`, transcription `—` — at every given moment and *indentifying* itself with the i our
+- p. 192 (scan 212): edition `identify ing`, transcription `identifying` — which it itself consists and *identify ing* itself with this or another
+- p. 195 (scan 215): edition `be show`, transcription `beshow` — be then what it can *be show* what relations are impossible in
+- p. 198 (scan 218): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com chapter xvii` — of the unreal and illusory *^* a living and rational universe
+- p. 198 (scan 218): edition `an alogy`, transcription `analogy` — unconscious nature our power of *an alogy* is limited to this section
+- p. 199 (scan 219): edition `myterious`, transcription `—` — forms of consciousness of a *myterious* being nature there can be
+- p. 199 (scan 219): edition `phnomenon`, transcription `—` — say that each thing each *phnomenon* possesses a psyche of its
+- p. 199 (scan 219): edition `nou mena`, transcription `noumena` — side from the side of *nou mena* then it is necessary to
+- p. 201 (scan 221): edition `pychic`, transcription `—` — no less and possesses a *pychic* life of its own indivisibility
+- p. 206 (scan 226): edition `preception`, transcription `—` — to develop our power of *preception* the power of seeing with
+- p. 208 (scan 228): edition `—`, transcription `1` — his form makes us tremble *^* in an interesting book of
+- p. 210 (scan 230): edition `—`, transcription `paragraph continues` — altogether human picture of god *^* but all that the analogy
+- p. 213 (scan 233): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com chapter xviii` — them completely even in ourselves *^* rationality and life life as
+- p. 213 (scan 233): edition `non existence`, transcription `nonexistence` — is in the approach to *non existence* still others that the meaning
+- p. 214 (scan 234): edition `—`, transcription `paragraph continues` — inevitably leads us to the *^* knowledge of something all lifeexperience
+- p. 214 (scan 234): edition `—`, transcription `1` — is the perception of truth *^* in the very beginning of
+- p. 215 (scan 235): edition `comparsion`, transcription `—` — sphere higher in dimensionality in *comparsion* with ours from this standpoint
+- p. 215 (scan 235): edition `p`, transcription `—` — circles on the plane see *p* 70 and conceive of the
+- p. 216 (scan 236): edition `—`, transcription `paragraph continues` — inept at looking at things *^* and this in turn depends
+- p. 217 (scan 237): edition `intellecct`, transcription `—` — some place cold reason or *intellecct* over against feelings emotions esthetic
+- p. 219 (scan 239): edition `insantiy`, transcription `—` — performance as a sign of *insantiy* the feelings of the globetrotter
+- p. 222 (scan 242): edition `—`, transcription `1` — see while we do not *^* just as it is incorrect
+- p. 223 (scan 243): edition `knowl edge`, transcription `knowledge` — emotion gives obscure not pure *knowl edge* just as impure glass gives
+- p. 224 (scan 244): edition `self elements`, transcription `selfelements` — all emotions colored by such *self elements* are like concave convex or
+- p. 227 (scan 247): edition `naviagtion`, transcription `—` — thing as this happened aerial *naviagtion* toward which men had looked
+- p. 227 (scan 247): edition `falsifi cations`, transcription `falsifications` — this all of those infinite *falsifi cations* of our life falsifications of
+- p. 229 (scan 249): edition `philoso phy`, transcription `philosophy` — observation calculation and experience and *philoso phy* founded upon the speculative method
+- p. 232 (scan 252): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com chapter xix` — religion are both equally false *^* the intellectual method objective knowledge
+- p. 232 (scan 252): edition `possibilty`, transcription `—` — limits of objective knowledge the *possibilty* of the expansion of the
+- p. 235 (scan 255): edition `—`, transcription `paragraph continues` — that is to be discovered *^* the apparatuses are being perfected
+- p. 236 (scan 256): edition `defini tion`, transcription `definition` — occur this is an exhaustive *defini tion* of materiality it is clear
+- p. 239 (scan 259): edition `—`, transcription `1` — state of absolute consciousness turiya *^* the ancient wisdom annie besant
+- p. 240 (scan 260): edition `—`, transcription `1` — regarded as unreal becomes real *^* this transition into the absolute
+- p. 240 (scan 260): edition `itelf`, transcription `—` — expansion that the consciousness absorbs *itelf* in the all c w
+- p. 241 (scan 261): edition `up wards`, transcription `upwards` — the one and to float *up wards* toward the divine fount of
+- p. 243 (scan 263): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com chapter xx` — the centre of another circle *^* the sense of infinity the
+- p. 243 (scan 263): edition `number`, transcription `—` — do so by an infinite *number* of terms of realities of
+- p. 245 (scan 265): edition `properties`, transcription `proper ties` — of generalization of these new *properties* the necessity for a new
+- p. 246 (scan 266): edition `de duced`, transcription `deduced` — and constant quantities both were *de duced* by us from the observation
+- p. 247 (scan 267): edition `not a`, transcription `nota` — everything is either a or *not a* everything will be either a
+- p. 249 (scan 269): edition `—`, transcription `8734` — as represented by the sign *^* is the mathematical expression with
+- p. 249 (scan 269): edition `—`, transcription `8734 8734` — of infinity it will be *^* this magnitude is an infinite
+- p. 249 (scan 269): edition `—`, transcription `8734 8734 8734` — time they are both equal *^* and this is the most
+- p. 250 (scan 270): edition `—`, transcription `8734` — examples corresponding to the expression *^* and even and in our
+- p. 250 (scan 270): edition `—`, transcription `8734 8734` — to the expression and even *^* and in our world let
+- p. 250 (scan 270): edition `—`, transcription `8734 8734 8734` — the expression and even and *^* in our world let us
+- p. 250 (scan 270): edition `—`, transcription `8734 8734` — is also infinite we get *^* let us now imagine a
+- p. 250 (scan 270): edition `—`, transcription `8734 8734` — an infinite number of times *^* this magnitude is undoubtedly infinitely
+- p. 250 (scan 270): edition `—`, transcription `8734` — greater than the first one *^* and at the same time
+- p. 250 (scan 270): edition `a 2`, transcription `a2` — cannot change upon the square *a 2* let us construct a cube
+- p. 250 (scan 270): edition `a 3`, transcription `a3` — of points in the cube *a 3* is equal to this expression
+- p. 250 (scan 270): edition `—`, transcription `8734 8734 8734` — a 3 is equal to *^* this expression is equal to
+- p. 250 (scan 270): edition `—`, transcription `8734 8734` — is equal to the expression *^* and i e this means
+- p. 250 (scan 270): edition `—`, transcription `8734` — equal to the expression and *^* i e this means that
+- p. 250 (scan 270): edition `mathe matics`, transcription `mathematics` — the fundamental axioms of our *mathe matics* are valid for constant magnitudes
+- p. 253 (scan 273): edition `a changing intime`, transcription `achangingintime` — section of which we call *a changing intime* human body a moment of
+- p. 254 (scan 274): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com chapter xxi` — imaginary section of the universe *^* man's transition to a higher
+- p. 255 (scan 275): edition `formulae`, transcription `formula` — from the standpoint of those *formulae* also in spiritism they attempted
+- p. 256 (scan 276): edition `caculating`, transcription `—` — now it is engaged in *caculating* relations which we cannot imagine
+- p. 258 (scan 278): edition `—`, transcription `1` — knowledge is resolved into ignorance *^* this means that man must
+- p. 258 (scan 278): edition `—`, transcription `2` — not in the solar spectrum *^* in the ancient wisdom by
+- p. 259 (scan 279): edition `indentifies`, transcription `—` — by poets even conversational psychology *indentifies* ecstasy with entirely unusual sensations
+- p. 259 (scan 279): edition `how`, transcription `now` — horror what does this mean *how* shall we reconcile the sensation
+- p. 261 (scan 281): edition `pure`, transcription `pare` — arise in his critique of *pure* reason kant proved the possibility
+- p. 261 (scan 281): edition `formulae`, transcription `formula` — but the meaning of these *formulae* was rapidly lost they were
+- p. 262 (scan 282): edition `absudity`, transcription `—` — or less than itself the *absudity* of both these propositions shows
+- p. 263 (scan 283): edition `incorrectnes`, transcription `—` — come the consciousness of the *incorrectnes* of its perception of the
+- p. 264 (scan 284): edition `—`, transcription `paragraph continues` — and peter are both men *^* for the twodimensional being this
+- p. 268 (scan 288): edition `ap plied`, transcription `applied` — of our mathematics cannot be *ap plied* because there is nothing finite
+- p. 270 (scan 290): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com chapter xxii` — there may be many transitions *^* theosophy of max muller ancient
+- p. 271 (scan 291): edition `what`, transcription `whet` — the theme of their conversations *what* formed the subject of their
+- p. 271 (scan 291): edition `—`, transcription `1` — stated by the greatest vedanta *^* teachers themselves namely tat twam
+- p. 272 (scan 292): edition `—`, transcription `paragraph continues` — on the vedas p ouspensky *^* unknowable what i call the
+- p. 274 (scan 294): edition `uncreated`, transcription `untreated` — and how can it be *uncreated* again nescience or avidya is
+- p. 274 (scan 294): edition `vendantists`, transcription `—` — of the fourteenth century the *vendantists* argue that it would be
+- p. 275 (scan 295): edition `vendantist`, transcription `—` — inference according to the orthodox *vendantist* sruti alone or what is
+- p. 275 (scan 295): edition `—`, transcription `paragraph continues` — brahma and is nothing else *^* this is really a very
+- p. 275 (scan 295): edition `vendanta`, transcription `—` — two famous commentators of the *vendanta* sankara and ramanuga differ ramanuga
+- p. 275 (scan 295): edition `philos ophical`, transcription `philosophical` — more or less clearly through *philos ophical* knowledge it can be perceived
+- p. 277 (scan 297): edition `belong`, transcription `be long` — or the supernatural region we *belong* to it in a more
+- p. 277 (scan 297): edition `the`, transcription `thy` — in which we belong to *the* visible world for we belong
+- p. 278 (scan 298): edition `consciousness`, transcription `conscious ness` — states as knowledge by expanded *consciousness* it is possible to give
+- p. 279 (scan 299): edition `everywhere`, transcription `—` — so that all things are *everywhere* and all is all each
+- p. 280 (scan 300): edition `—`, transcription `1` — is not derived from another *^* closely akin to plotinus is
+- p. 280 (scan 300): edition `—`, transcription `2` — he was twentyfive years old *^* sitting one day in his
+- p. 280 (scan 300): edition `capac`, transcription `capacity` — of nature and acquire the *capac* abridged quotation from select works
+- p. 281 (scan 301): edition `ity`, transcription `—` — of dr r m bucke *ity* to see henceforth with the
+- p. 281 (scan 301): edition `—`, transcription `1` — whole is only one harp *^* he now recognized the divine
+- p. 282 (scan 302): edition `diety`, transcription `—` — birth of geniture of the *diety* and there i was embraced
+- p. 282 (scan 302): edition `dis ciple`, transcription `disciple` — disciple and master are remarkable *dis ciple* and master should be understood
+- p. 283 (scan 303): edition `i`, transcription `ii` — i hear him speak when *i* stand still from thinking and
+- p. 285 (scan 305): edition `intellctual`, transcription `—` — nor eternity nor time even *intellctual* contact does not belong to
+- p. 285 (scan 305): edition `it`, transcription `art` — does not belong to it *it* is neither science nor truth
+- p. 285 (scan 305): edition `pro found`, transcription `profound` — i selected several examples of *pro found* and fine mysticism from the
+- p. 286 (scan 306): edition `—`, transcription `1` — our union with god also *^* superconsciousness p 266 hear now
+- p. 286 (scan 306): edition `partici`, transcription `participating` — depths of an inaccessible sea *partici* the author of superconsciousness m
+- p. 286 (scan 306): edition `—`, transcription `p 287` — different parts of the love *^* of the good much regretting
+- p. 287 (scan 307): edition `pating`, transcription `—` — books before p d ouspensky *pating* in the mind divine and
+- p. 287 (scan 307): edition `i`, transcription `ii` — the human reason comprehend unaided *i* corinthians ii 9 and that
+- p. 288 (scan 308): edition `superconciousness`, transcription `—` — through ceaseless prayer and contemplation *superconciousness* p 381 certain parts of
+- p. 288 (scan 308): edition `—`, transcription `1` — after the manner of painting *^* clement of alexandria here reveals
+- p. 289 (scan 309): edition `—`, transcription `1` — to err in other respects *^* among chinese mystical philosophers our
+- p. 289 (scan 309): edition `—`, transcription `2` — is not its eternal name *^* tao eludes the sense of
+- p. 291 (scan 311): edition `—`, transcription `1` — transcendental nature may be apprehended *^* in contemporary theosophical literature two
+- p. 292 (scan 312): edition `speak the`, transcription `speakthe` — to the inner ear will *speak the* voice of the silence and
+- p. 292 (scan 312): edition `—`, transcription `1` — expression for the divine life *^* light on the path before
+- p. 293 (scan 313): edition `—`, transcription `1` — st simeon the new theologian *^* x century may serve as
+- p. 294 (scan 314): edition `i`, transcription `ii` — the flower amid the branches *i* chain my attention to it
+- p. 294 (scan 314): edition `—`, transcription `1` — it as this life affords *^* in mohammedanism there is much
+- p. 297 (scan 317): edition `conciousness`, transcription `—` — but one special type of *conciousness* whilst all about it parted
+- p. 298 (scan 318): edition `—`, transcription `1` — appears absorbed into the one *^* into this pervading genus writes
+- p. 298 (scan 318): edition `neels`, transcription `heels` — never catches up with his *neels* because it is forever ahead
+- p. 298 (scan 318): edition `religous`, transcription `—` — william james the varieties of *religous* experience lectures xvi and xvii
+- p. 301 (scan 321): edition `i`, transcription `l` — for suffering while regaining consciousness *i* wondered why since i had
+- p. 302 (scan 322): edition `—`, transcription `1` — all the habitations of allah *^* narcosis or epilepsy are not
+- p. 306 (scan 326): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com chapter xxiii` — possible to say about them *^* cosmic consciousness of dr bucke
+- p. 306 (scan 326): edition `consciousness`, transcription `—` — bucke the three forms of *consciousness* according to dr bucke simple
+- p. 306 (scan 326): edition `im agine that`, transcription `imaginethat` — is difficult almost impossible to *im agine that* materialistic culture of itself has
+- p. 307 (scan 327): edition `entirely`, transcription `—` — earth but that would be *entirely* useless here indeed we encounter
+- p. 308 (scan 328): edition `hunmankind`, transcription `—` — socialism have in store for *hunmankind* and if it seems to
+- p. 308 (scan 328): edition `catego ries`, transcription `categories` — primarily because men of different *catego ries* having quite different futures are
+- p. 311 (scan 331): edition `—`, transcription `1` — in man and in animals *^* 3 cosmic consciousness by means
+- p. 311 (scan 331): edition `selfconsciousness`, transcription `—` — fine if any animal possessed *selfconsciousness* it would build a superstructure
+- p. 312 (scan 332): edition `—`, transcription `1` — that name into absolute insignificance *^* they are 1 the material
+- p. 313 (scan 333): edition `—`, transcription `1` — become subjects for historical novels *^* in contact with the flux
+- p. 314 (scan 334): edition `re vealed`, transcription `revealed` — as such things can be *re vealed* at least some of the
+- p. 315 (scan 335): edition `—`, transcription `1` — intercourse and conversations with men *^* who had similar experiences assisted
+- p. 315 (scan 335): edition `conclu`, transcription `conclusion` — thinking he came to the *conclu* among whom was edward carpenter
+- p. 316 (scan 336): edition `sion`, transcription `—` — among whom was edward carpenter *sion* that there exists a family
+- p. 318 (scan 338): edition `—`, transcription `1` — in other words cosmic consciousness *^* the scheme by which the
+- p. 322 (scan 342): edition `—`, transcription `1` — from conscious efforts toward growth *^* this is the most interesting
+- p. 322 (scan 342): edition `mable`, transcription `—` — see p 292 quotation from *mable* collins book of cosmic consciousness
+- p. 324 (scan 344): edition `—`, transcription `1` — many names to his list *^* but after all various little
+- p. 324 (scan 344): edition `selfconsciousness`, transcription `—` — by moments these moments of *selfconsciousness* should not be identified with
+- p. 324 (scan 344): edition `selfconsciousness`, transcription `self consciousness` — not be identified with prolonged *selfconsciousness* prolonged selfconsciousness is already a
+- p. 326 (scan 346): edition `p`, transcription `page` — corresponding to them see table *p* 327 the simultaneous coexistence of
+- p. 333 (scan 353): edition `—`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com conclusion` — thought and boldness of feeling *^* in conclusion i wish to
+
+## Longer passages (9)
+
+Runs of more than a dozen words: the front matter, and passages one text has and the other lacks.
+
+- p. v: 0 words in the edition, 129 in the transcription, after “”: edition `…`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com tertium organum the thi…`
+- p. xiii: 0 words in the edition, 2359 in the transcription, after “to the ephesians iii 18”: edition `…`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com contents author's prefa…`
+- p. 1: 0 words in the edition, 15 in the transcription, after “p ouspensky constantinople june 1921”: edition `…`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com introduction to the eng…`
+- p. 11: 0 words in the edition, 63 in the transcription, after “n y january 31 1922”: edition `…`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com tertium organum i have …`
+- p. 99: 363 words in the edition, 0 in the transcription, after “are just beginning to see”: edition `in the magazine slepetz the blind 1912 there is a description from direct observ…`, transcription `…`
+- p. 112: 0 words in the edition, 374 in the transcription, after “the unreality of everything threedimensional”: edition `…`, transcription `in the magazine slepetz the blind 1912 there is a description from direct observ…`
+- p. 172: 40 words in the edition, 0 in the transcription, after “in facts but in men”: edition `on earth there are living two entirely different races of men and the difficulty…`, transcription `…`
+- p. 175: 0 words in the edition, 51 in the transcription, after “the world would be clear”: edition `…`, transcription `1 on earth there are living two entirely different races of men and the difficul…`
+- p. 336: 0 words in the edition, 1009 in the transcription, after “we find something truly new”: edition `…`, transcription `tertium organum by p d ouspensky 1922 at sacredtexts com table of the four forms…`

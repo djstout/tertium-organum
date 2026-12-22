@@ -12,6 +12,8 @@ setting `KEEP_MISPRINTS` to `False` there prints the corrected forms instead.
 | --- | --- | --- |
 | p. 3 | `on acount of the author's` | *account* |
 | p. 6 | `mathematicians and theoreticial physicists` | *theoretical* |
+| p. 6 | `Quspensky handles these new ideas` | *Ouspensky*, in Bragdon's introduction |
+| p. 15 | `but just the the properties` | *the*, twice |
 | p. 17 | `of whch Berkeley was a representative` | *which* |
 | p. 26 | `which we, in substance, preceive` | *perceive* |
 | p. 32 | `wont to visit this monastry` | *monastery* |
@@ -26,6 +28,7 @@ setting `KEEP_MISPRINTS` to `False` there prints the corrected forms instead.
 | p. 133 | `the greater circle circumbscribing the whole` | *circumscribing* |
 | p. 162 | `the theosopnical writer, Mabel Collins` | *theosophical* |
 | p. 170 | `a merely neligible part` | *negligible* |
+| p. 179 | `aspects of one and and the same thing` | *and*, twice (in italics) |
 | p. 201 | `possesses a pychic life` | *psychic* |
 | p. 215 | `in comparsion with ours` | *comparison* |
 | p. 217 | `"cold reason" or intellecct` | *intellect* |
@@ -39,6 +42,8 @@ setting `KEEP_MISPRINTS` to `False` there prints the corrected forms instead.
 | p. 297 | `one special type of conciousness` | *consciousness* |
 | p. 298 | `The Varieties of Religous Experience` | *Religious* |
 | p. 280 | `pp. lxxiii and lxxiiv` | in a footnote; *lxxiv* |
+| p. 298 | `catches up with his neels` | *heels* |
+| p. 301 | `I cannot describe the ecstacy I felt` | *ecstasy*, in Symonds's account |
 | p. 322 | `Mable Collins'` | in a footnote; *Mabel* |
 
 The running head of p. 179 reads `THE PHYCHE OF MAN`; the edition has no running heads.
@@ -49,8 +54,9 @@ changed each into a commoner word.
 
 ## Readings checked
 
-Places where both readings of the scan (`proofreading/readings/`) disagree with the edition, and the edition is
-right. `scripts/find_ocr_errors.py` does not list them again.
+Places where both readings of the scan (`proofreading/readings/`) disagree with the edition, or where the
+sacred-texts transcription and one reading do (`Retyped:` rows, from `scripts/compare_retyped.py`), and the edition
+is right. `scripts/find_ocr_errors.py` does not list them again.
 
 | Reading | Why |
 | --- | --- |
@@ -85,3 +91,8 @@ right. `scripts/find_ocr_errors.py` does not list them again.
 | Reading: consciousness, p. 320 | Printed *consciousness*, with a broken *o*. |
 | Reading: oo, p. 250 | The readings take *∞<sup>∞</sup>* for two words. |
 | Reading: win, p. 224 | Printed *win*, with a broken *n*. |
+| Reading: pyr, p. 99 | "pyr-amid", split across pp. 99 and 100: the readings have its first half on p. 99, the edition the whole word. |
+| Retyped: everywhere, p. 279 | "all things are *everywhere*", in italics, which the transcription and a reading leave out. |
+| Retyped: diety, p. 282 | "Geniture of the Diety", as printed in the Boehme quotation. |
+| Retyped: selfconsciousness, p. 324 | "moments of *self-consciousness*", in italics, which the transcription and a reading leave out. |
+| Retyped: quspensky, p. 6 | Printed *Quspensky*: a misprint, kept (see above). |

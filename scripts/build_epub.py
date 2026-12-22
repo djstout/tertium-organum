@@ -60,6 +60,17 @@ FOUR_FORMS_PAGE = 357
 # once on that page.
 # ---------------------------------------------------------------------------------------------------------------
 
+VERSE_LINE = "\x0e"       # a line break in a block of lines (formulas, verse), put in by PROOFREADING
+VERSE_INDENT = "\x0f"     # a line of such a block set in
+
+
+def verse(*lines):
+    """The OCR's lines of a block set line by line, a paragraph each, and the one paragraph they become. A line that
+    starts with a tab is set in, as printed."""
+    plain = [l.lstrip("\t") for l in lines]
+    return "\n\n".join(plain), f" {VERSE_LINE} ".join(VERSE_INDENT * (l != p) + p for l, p in zip(lines, plain))
+
+
 PROOFREADING = [
     # Checked where both other readings disagreed with the edition and with each other
     (311, "hear the marry,", "hear the many,"),                         # a broken n
@@ -189,6 +200,35 @@ PROOFREADING = [
     (346, "men millennium's hence", "men millenniums hence"),
     (350, "centuries and millennium,", "centuries and millenniums,"),
     (353, "centuries and millennium,", "centuries and millenniums,"),
+    # found in 1.5's checks (find_ocr_errors.py now also counts stretches with more or fewer words)
+    (142, "like Buddha-Siddhartha,", "like Buddha-Siddârtha,"),
+    # found by comparing with the sacred-texts transcription (compare_retyped.py)
+    (92, "to reevaluate all values", "to revaluate all values"),
+    (26, "Quspensky handles", "Ouspensky handles"),        # the misprint is put back by MISPRINTS
+    (320, "\n\n1 subjoin, Prof. James", "\n\nI subjoin, Prof. James"),   # a damaged I, which all the readings take for 1
+    # misprints the OCR kept: corrected here, and put back by MISPRINTS
+    (35, "but just the the properties", "but just the properties"),
+    (199, "aspects of one and and the", "aspects of one and the"),
+    (318, "up with his neels", "up with his heels"),
+    # p. 184: the last three lines of the footnote begun on p. 183, which the OCR set as a paragraph of the text
+    (203, "previously unknown and even", "previously unknown and even now but little investigated. The psychic life "
+     "is connected not with the brain only, but with the entire body, all its organs, all its tissues. The study of the "
+     "activity of glands, and of many other things with which science is now concerning itself, shows that the brain is "
+     "by no means the only conductor of the psychic activity of man."),
+    (204, "\n\nnow but little investigated. The psychic life is connected not with the brain only, but with the entire "
+     "body, all its organs, all its tissues. The study of the activity of glands, and of many other things with which "
+     "science is now concerning itself, shows that the brain is by no means the only conductor of the psychic activity "
+     "of man.", ""),
+    (355, "wanted to say—\n\nthat strange man", "wanted to say—that strange man"),
+    # blocks of formulas set line by line, as printed
+    (113, *verse("A is A.", "A is not Not-A.", "Everything is either A or Not-A.")),
+    (113, *verse("That which was A, will be A.", "That which was Not-A, will be Not-A.",
+          "Everything was and will be, either A or Not-A.")),
+    (115, *verse("This is this.", "That is that.", "This is not that.")),
+    (115, *verse("This man is this man.", "That man is that man.", "This man is not that man.")),
+    (224, *verse("I wish to eat.", "I read a newspaper.", "I wait for a letter.")),
+    (312, *verse("Kill out all sense of separateness.", "Desire only that which is within you.",
+                 "Desire only that which is beyond you.", "Desire only that which is unattainable.")),
 ]
 
 # Passages to take out, from the first text to the second, both included: the rest of the footnote on pp. 99–100
@@ -228,6 +268,11 @@ MISPRINTS = [
     (308, "(Superconsciousness, p. 381)", "(Superconciousness, p. 381)"),
     (317, "special type of consciousness", "special type of conciousness"),
     (318, "Varieties of Religious Experience", "Varieties of Religous Experience"),
+    (26, "Ouspensky handles", "Quspensky handles"),
+    (35, "but just the properties", "but just the the properties"),
+    (199, "aspects of one and the", "aspects of one and and the"),
+    (318, "up with his heels", "up with his neels"),
+    (321, "describe the ecstasy I felt", "describe the ecstacy I felt"),
 ]
 
 # Lines the OCR made headings that are not. Running heads ("PHYSICAL AND METAPHYSICAL FACTS 29") are dropped by
@@ -383,6 +428,11 @@ DROPPED_FOOTNOTES = {
 ITALICS = ROOT / "proofreading" / "italics.md"
 SMALL_PRINT = ROOT / "proofreading" / "small-print.md"
 SMALL = "\x05"          # marks a paragraph the book sets in smaller type
+POEM_LINE = "\x10"      # marks a line of a poem the book sets a line to a paragraph, and the first of a stanza:
+STANZA = "\x11"
+# such poems, by the scan page and words of their first and last lines, and the lines that begin a new stanza
+POEMS = [(194, "To hold in continence", 195, "Do I understand that I also")]
+STANZAS = {(194, "Scarcely a figure"), (195, "Ocean of millions")}
 
 
 def start_key(s):
@@ -600,6 +650,8 @@ def typeset(s):
     s = re.sub(r"‘\s+", "‘", s)
     s = re.sub(r"\s+’(?=[\s,.;:—”)]|$)", "’", s)
     s = re.sub(r"\s{2,}", " ", s).strip()
+    s = re.sub(r"\s*" + VERSE_LINE + r"\s*", "<br/>", s)
+    s = s.replace(VERSE_INDENT, '<span class="verse-indent"></span>')
     return re.sub(r"\x03([^\x04]+)\x04", lambda m: pb(m.group(1)), s)
 
 
@@ -689,12 +741,18 @@ def pb(label):
             f'aria-label="Page {label}" title="Page {label}"></span>')
 
 
-def runs_on(prev, text):
-    """Does `text` continue the paragraph `prev`? Only when `prev` stops mid-sentence."""
+def runs_on(prev, text, new_page=False):
+    """Does `text` continue the paragraph `prev`? When `prev` stops mid-sentence, or a new page starts in lower case
+    (after a page that ends in a semicolon or a dash: "never constant; | it always changes"). A block set line by line
+    never does ("or, | This man is this man.")."""
+    if VERSE_LINE in text:
+        return False
     prev = re.sub(r"\x03[^\x04]*\x04|</?i>|\x05", "", prev).rstrip()
     if not prev or prev.upper() == prev:          # a line in capitals ("THE VOICE OF THE SILENCE")
         return False
     if prev.endswith("-") and not prev.endswith("--"):
+        return True
+    if new_page and re.match(r"(<i>)?[a-z]", text):
         return True
     return bool(re.search(r"[A-Za-z0-9,]$", prev)) and not re.match(r"\*\s", text)
 
@@ -730,7 +788,7 @@ class Section:
         while k >= 0 and self.items[k][0] == "fig":
             k -= 1
         last = self.items[k] if k >= 0 else None
-        if kind == "p" and joinable and last and last[0] == "p" and runs_on(last[1], text.lstrip(SMALL)):
+        if kind == "p" and joinable and last and last[0] == "p" and runs_on(last[1], text.lstrip(SMALL), bool(marks)):
             text = text.lstrip(SMALL)
             if last[1].rstrip().endswith("</i>") and text.startswith("<i>"):
                 last[1], text = last[1].rstrip()[:-4], text[3:]      # italics running on across the page
@@ -760,6 +818,7 @@ def build_sections(pages):
     small = small_print()
     current = None
     carry = []                   # page numbers of the half-title before Chapter I (pp. 9–10), which has no text
+    in_poem = False
     for pdf in sorted(pages):
         if pdf <= 8 or pdf > 356:
             continue
@@ -792,6 +851,14 @@ def build_sections(pages):
         current.page(page_label(pdf))
         page_notes = [(pdf, sym, t) for sym, t in DROPPED_FOOTNOTES.get(pdf, [])]
         for kind, text in blocks_of(pages[pdf]):
+            if kind == "p" and any(pdf == a and start_key(text).startswith(start_key(w)) for a, w, b, z in POEMS):
+                in_poem = True
+            if in_poem and kind == "p":
+                last_line = any(pdf == b and start_key(text).startswith(start_key(z)) for a, w, b, z in POEMS)
+                stanza = any(pdf == a and start_key(text).startswith(start_key(w)) for a, w in STANZAS)
+                current.add("p", SMALL + POEM_LINE + STANZA * stanza + text, joinable=False)
+                in_poem = not last_line
+                continue
             if kind in ("h", "p") and DROPPED_HEADING.match(text):
                 continue                         # running titles and chapter numbers: the build makes its own
             if kind in ("h", "p") and (not text or RUNNING_HEAD.match(text)):
@@ -910,7 +977,8 @@ def render_items(sec, first_word_caps=True, refs=None):
             first = True
             continue
         small_type = SMALL in text
-        t = typeset(text.replace(SMALL, ""))
+        poem, stanza = POEM_LINE in text, STANZA in text
+        t = typeset(text.replace(SMALL, "").replace(POEM_LINE, "").replace(STANZA, ""))
 
         def mark(m):
             refs.append(m.group(1))
@@ -930,12 +998,14 @@ def render_items(sec, first_word_caps=True, refs=None):
             out.append(f'<p class="display{" roman" if text.strip() == "or," else ""}">{t}</p>')
             after_display = True
             continue
-        cont = after_display and re.match(r"(?:<span[^>]*></span>)*[a-z(]", t)
+        cont = (after_display and re.match(r"(?:<span[^>]*></span>)*[a-z(]", t)) or text.strip() == "or,"
         after_display = False
         if first and first_word_caps:
             t = after_marks(t, small_caps_opening)
         t = small_caps_runs(t)
-        cls = " ".join(c for c, on in (("first", first), ("cont", cont), ("small-print", small_type)) if on)
+        cls = " ".join(c for c, on in (("first", first), ("cont", cont), ("small-print", small_type),
+                                       ("verse", "<br/>" in t), ("poem", poem),
+                                       ("stanza", stanza)) if on)
         out.append(f'<p class="{cls}">{t}</p>' if cls else f"<p>{t}</p>")
         first = False
     rows = []                              # figures printed side by side go in one row
@@ -995,7 +1065,11 @@ def signed(sec):
 def render_signed(sec):
     sigs = signed(sec)
     body, n = render_items(sec)
-    body.append('<div class="signature">' + "".join(f"<p>{typeset(t)}</p>" for _, t, _ in sigs) + "</div>")
+    def line(t):
+        t = typeset(t)
+        # the name, printed in small capitals ("P. OUSPENSKY"); a page marker may follow it
+        return re.sub(r"^([A-Z][A-Z. ]+[A-Z])(?=<|$)", lambda m: f'<span class="sc">{m.group(1).title()}</span>', t)
+    body.append('<div class="signature">' + "".join(f"<p>{line(t)}</p>" for _, t, _ in sigs) + "</div>")
     return "\n".join(body), n
 
 
@@ -1249,7 +1323,7 @@ def index_doc(docs):
 
 
 # The Reader's Edition: its number (raise it for each release) and who prepared it
-EDITION, EDITION_YEAR, EDITOR = "1.4", "2026", "Daniel Stout II"
+EDITION, EDITION_YEAR, EDITOR = "1.5", "2026", "Daniel Stout II"
 REPO = "https://github.com/djstout/tertium-organum"
 
 
@@ -1268,7 +1342,8 @@ Alfred A. Knopf in New York in 1922: the 1920 translation by Nicholas Bessarabof
 the author for this edition (see the <a href="preface.xhtml">Author’s Preface</a>). The copy scanned is the second
 printing, of April 1923.</p>
 <p>The text was read from the Internet Archive’s scan of the book (<i>tertiumorganumth0000pdou_o0p8</i>) and checked
-against two further readings of the same scan. The figures are cropped from the scan’s full-resolution page
+against two further readings of the same scan, and against the transcription of this edition at sacred-texts.com.
+The book’s own misprints are kept as printed. The figures are cropped from the scan’s full-resolution page
 images, and the fold-out Table of the Four Forms is set as a table. The book’s italics and small capitals were
 found on the scan and are kept. The 1922 page numbers are kept too: your reader’s “go to page” uses them, and the
 book’s own references to its pages and chapters are links.</p>

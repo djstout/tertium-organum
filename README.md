@@ -49,7 +49,8 @@ The 1922 Knopf edition is the translation "authorized and revised": Ouspensky's 
 edition (his preface to it, dated Constantinople 1921, is here), and the translators' revisions of their 1920
 Manas Press text, with Bragdon's introduction. Later translations are not used.
 
-Free e-books of *Tertium Organum* exist, but the ones we found are plain text: no page numbers to cite, footnotes
+Free e-books of *Tertium Organum* exist, but the ones we found are plain text (the best, sacred-texts.com's
+transcription of this same 1922 edition, was used here to check this one): no page numbers to cite, footnotes
 gathered at the end, and the Table of the Four Forms, a fold-out sheet in the book, lost or flattened.
 
 ## What the edition adds
@@ -67,28 +68,35 @@ gathered at the end, and the Table of the Four Forms, a fold-out sheet in the bo
 - **The 1922 page numbers.** Each original page is marked, and "go to page" in your reader uses the printed numbers,
   so you can cite the book or check the scan.
 - **The book's typography.** Its italics, its small capitals and the long quotations it sets in smaller type, all
-  recovered from the scan; the formulas of its "higher logic" on lines of their own; its towers of infinities (∞<sup>∞<sup>∞</sup></sup>).
+  recovered from the scan; the formulas of its "higher logic" ("A is A", "This is this") and other lists set line
+  by line, as printed; its verse, and Edward Carpenter's "The Ocean of Sex", line by line and stanza by stanza;
+  its towers of infinities (∞<sup>∞<sup>∞</sup></sup>).
+- **Paragraphs whole.** A paragraph the page break split in two is joined up again, and a footnote that runs on to
+  the next page is given whole.
 - **A layout that adapts.** Your reader's font, size and day, sepia and dark modes are respected.
 
 ## How accurate is it?
 
 The text comes from an AI reading (OCR) of the scan, made with ScanRead.AI. Every word has then been compared with two
 independent readings of the same scan, the Internet Archive's OCR and Apple Vision, and every place where both
-disagreed with the edition was checked against the scan:
+disagreed with the edition was checked against the scan. Then it was compared with the sacred-texts.com transcription
+of the same edition, typed by a person, whose mistakes are not an OCR's: every place where it and one of the readings
+disagreed with the edition was checked too, and the other differences were read through.
 
-- The corrections live in `scripts/build_epub.py`: 57 corrections checked against the scan in `PROOFREADING`, among
+- The corrections live in `scripts/build_epub.py`: 73 corrections checked against the scan in `PROOFREADING`, among
   them a dozen passages the OCR had silently left out (one of them most of p. 233), and words it had changed into
   commoner ones (*receipts* for Bucke's *recepts*, *millennium* for *millenniums*, *philosopher* for
   *philosophizer*).
 - [`proofreading/book-errors.md`](proofreading/book-errors.md) records the book's own misprints (*acount*, *whch*,
-  *fom the sun*), 30 of them, and the places checked where the readings disagree. The OCR had corrected most without saying so; this edition keeps them as printed.
-- [`proofreading/worklist.md`](proofreading/worklist.md), the word-by-word comparison, is at none.
+  *fom the sun*, a doubled "the the"), 32 of them, and the places checked where the readings disagree. The OCR had corrected most without saying so; this edition keeps them as printed.
+- [`proofreading/worklist.md`](proofreading/worklist.md), the word-by-word comparison, is at none, and so is the
+  list to check in [`proofreading/retyped.md`](proofreading/retyped.md), the comparison with the transcription.
 - The italics were found by measuring the slant of every word on the scan
   ([`proofreading/italics.md`](proofreading/italics.md)), and the small print by the spacing of its lines
   ([`proofreading/small-print.md`](proofreading/small-print.md)). Both lists were checked on samples rather than row
   by row, so an occasional italic may be missing or wrong.
 
-A misreading that both other readings share can still slip through. Before you quote the book, check the scan: every
+A misreading that all three other readings share can still slip through. Before you quote the book, check the scan: every
 page is marked.
 
 ### Found a mistake?
@@ -110,19 +118,22 @@ python3 scripts/build_epub.py       # the EPUB, in a few seconds
 python3 scripts/check_epub.py       # should report 0 XML errors, 0 broken links and 0 leftovers
 python3 scripts/build_pdf.py        # the PDF (brew install weasyprint)
 python3 scripts/find_ocr_errors.py  # the proofreading worklist
+python3 scripts/compare_retyped.py  # the comparison with the transcription
 epubcheck "build/Tertium Organum.epub"   # the official validator (brew install epubcheck)
 ```
 
 ### What's where
 
 ```
-original/        the 1922 scan, the Internet Archive's OCR, and the ScanRead.AI OCR text, as received
+original/        the 1922 scan, the Internet Archive's OCR, the ScanRead.AI OCR text, as received, and the
+                 sacred-texts.com transcription
 artwork/         the cover, the 3 figures and the scan of the fold-out table (figures/)
 scripts/
   build_epub.py        turns the OCR into the EPUB: every correction is here
   build_pdf.py         typesets the EPUB as a PDF
   check_epub.py        checks a build and counts known problems
   find_ocr_errors.py   the proofreading worklist: the edition against two other readings of the scan
+  compare_retyped.py   the edition against the sacred-texts.com transcription
   read_scan.py         those two readings (the Internet Archive's OCR and Apple Vision)
   read_slant.py        measures how much every word on the scan leans
   find_italics.py      turns that into the list of italics
@@ -130,7 +141,7 @@ scripts/
   crop_figures.py      crops the figures and the fold-out table from the scan
   make_release.py      builds, checks and publishes a GitHub release
   tools/               the Apple Vision helpers the scripts compile
-proofreading/    the worklist, the book's own mistakes, the Table of the Four Forms as checked, the italics and
+proofreading/    the worklist, the comparison with the transcription, the book's own mistakes, the Table of the Four Forms as checked, the italics and
                  small-print lists, and the scan readings
 docs/            the plan
 build/           the EPUB (the PDF is attached to releases instead)
