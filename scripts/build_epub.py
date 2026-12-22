@@ -919,6 +919,7 @@ def title_page(sec):
   with an introduction by Claude Bragdon</p>
   <p class="book-author-sub">Second American Edition, Authorized and Revised</p>
   <p class="colophon-small">New York: Alfred A. Knopf · 1922</p>
+  <p class="colophon-small">Reader’s Edition {EDITION} · Prepared by {EDITOR}</p>
   <p class="colophon-note">Copyright, 1920, by Manas Press. Copyright, 1922, by Claude Bragdon.
   Published, September, 1922. Second Printing, April, 1923.</p>
 </div>""")
@@ -991,6 +992,20 @@ def table_doc(marks):
 # Packaging
 # ---------------------------------------------------------------------------------------------------------------
 
+
+# The Reader's Edition: its number (raise it for each release) and who prepared it
+EDITION, EDITION_YEAR, EDITOR = "1.1", "2026", "Daniel Stout II"
+REPO = "https://github.com/djstout/tertium-organum"
+
+
+def edition_credit():
+    """The section that says which edition this is, who prepared it, and where to find the latest version."""
+    return (f'<h2 class="section-heading">This Edition</h2>'
+            f'<p class="first">Reader’s Edition {EDITION}, {EDITION_YEAR}. Prepared by {EDITOR}.</p>'
+            f'<p>The latest version, the scan it was made from and the scripts that build it are at '
+            f'<a href="{REPO}">{REPO.removeprefix("https://")}</a>, where you can also report a mistake.</p>')
+
+
 def about_page():
     return page_doc("About This Edition", header("", "About This Edition") + """
 <p class="first">This Reader’s Edition follows the second American edition of <i>Tertium Organum</i>, published by
@@ -1002,7 +1017,7 @@ against two further readings of the same scan. The figures are cropped from the 
 images, and the fold-out Table of the Four Forms is set as text. The 1922 page numbers are kept: your reader’s
 “go to page” uses them.</p>
 <p>The book is in the public domain in the United States. One of its translators died in 1973, so elsewhere it may
-still be in copyright.</p>""")
+still be in copyright.</p>""" + edition_credit())
 
 
 def toc_line(c):
@@ -1076,6 +1091,8 @@ def opf(files, images, has_cover):
 <dc:creator>P. D. Ouspensky</dc:creator>
 <dc:contributor>Nicholas Bessaraboff</dc:contributor>
 <dc:contributor>Claude Bragdon</dc:contributor>
+<dc:contributor id="editor">{EDITOR}</dc:contributor>
+<meta refines="#editor" property="role" scheme="marc:relators">edt</meta>
 <dc:language>en</dc:language>
 <dc:date>1922</dc:date>
 <dc:publisher>Reader's Edition</dc:publisher>
