@@ -74,9 +74,11 @@ PROOFREADING = [
     (270, "$\\infty^{\\infty\\infty}$", "$\\infty^{\\infty^{\\infty}}$"),
     (270, "$ \\infty\\infty\\infty\\infty $", "$\\infty^{\\infty^{\\infty}}$"),
     (270, "$ \\infty\\infty $", "$\\infty^{\\infty}$"),
-    # p. 133: Van Manen's drawing, which the book prints without a caption
+    # p. 133: Van Manen's drawing, which the book prints without a caption, beside the paragraph that begins "I forego"
+    # (the OCR put it at the foot of the page): it is moved up, to float beside that paragraph
     (153, '<div style="text-align: center;"><img src="https://files.linnk.ai/translated/43b805b1-535d-408f-9e82-a3a1d6cfb47f/images/a51fd462_img_in_image_box_533_837_738_1036.jpg" alt="Image" width="24%" /></div>',
-     '<div style="text-align: center;">Drawing 3</div>'),
+     ""),
+    (153, "I forego the attempt", '<div style="text-align: center;">Drawing 3</div>\n\nI forego the attempt'),
     # p. 179: the running head, misprint and all ("Phyche"), which the OCR kept without its page number
     (199, "## THE PHYCHE OF MAN HIS FUNCTION\n", ""),
     # p. 310: the last two lines of the page, which the OCR left out: section I of the quotations from Dr. Bucke
@@ -788,11 +790,15 @@ FIG_ALT = {
        "globe at the bottom and meet above it, leaving an empty upper circle, like a figure 8 inside a circle.",
 }
 FIG_CAPTION = {1: "I", 2: "II"}          # the drawing on p. 133 has none
+# How each figure is printed: its width as a share of the text width, measured on the scan, and its place. Figs. I
+# and II stand side by side under the text; the drawing on p. 133 sits at the right of a paragraph, which runs round it.
+FIG_LAYOUT = {1: ("row", 26), 2: ("row", 36), 3: ("float", 30)}
 
 
 def figure(n, marks):
     cap = (f'<p class="figure-caption"><span class="sc">Fig</span>. {FIG_CAPTION[n]}.</p>' if n in FIG_CAPTION else "")
-    return (f'<div class="figure" id="fig{n}">{marks}'
+    place, width = FIG_LAYOUT[n]
+    return (f'<div class="figure {place}" id="fig{n}" style="width: {width}%">{marks}'
             f'<p class="figure-img"><img src="images/fig{n:02d}.png" alt="{html.escape(FIG_ALT[n])}"/></p>{cap}</div>')
 
 
@@ -853,7 +859,15 @@ def render_items(sec, first_word_caps=True, refs=None):
         cls = " ".join(c for c, on in (("first", first), ("cont", cont), ("small-print", small_type)) if on)
         out.append(f'<p class="{cls}">{t}</p>' if cls else f"<p>{t}</p>")
         first = False
-    return out, len(refs)
+    rows = []                              # figures printed side by side go in one row
+    for o in out:
+        if o.startswith('<div class="figure row"') and rows and rows[-1].startswith('<div class="figure-row">'):
+            rows[-1] = rows[-1][:-len("</div>")] + o + "</div>"
+        elif o.startswith('<div class="figure row"'):
+            rows.append('<div class="figure-row">' + o + "</div>")
+        else:
+            rows.append(o)
+    return rows, len(refs)
 
 
 def after_marks(t, f):

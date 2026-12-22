@@ -274,6 +274,31 @@ p.figure-caption {
   line-height: 1.4;
   margin: 0;
 }
+/* Figures at their printed size: side by side in a row, or at the right of the text, which runs round them */
+div.figure-row {
+  text-align: center;
+  margin: 1.25em 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+div.figure.row {
+  display: inline-block;
+  vertical-align: bottom;
+  min-width: 7em;
+  margin: 0 3%;
+  padding: 0;
+}
+div.figure.float {
+  float: right;
+  min-width: 8em;
+  margin: 0.3em 0 0.5em 1em;
+  padding: 0;
+}
+div.figure.row p.figure-img img,
+div.figure.float p.figure-img img {
+  width: 100%;
+  border: none;
+}
 
 /* Footnotes */
 a.fn-ref {
