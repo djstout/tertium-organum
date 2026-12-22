@@ -106,7 +106,7 @@ def main():
     for n, ref in broken[:15]:
         print(f"      {n} -> {ref}")
     print(f"  chapters                  : {sum(1 for n in text_files if re.search(r'/ch[0-9]+[.]xhtml$', n))}")
-    print(f"  figures                   : {all_text.count('class=\"figure\"')}")
+    print(f"  figures                   : {len(re.findall(r'class="figure[ "]', all_text))}")
     print(f"  footnotes                 : {notes} (markers {refs})")
     print(f"  page markers              : {all_text.count('epub:type=\"pagebreak\"')}")
     print("  leftovers:")

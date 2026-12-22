@@ -61,6 +61,12 @@ FOUR_FORMS_PAGE = 357
 # ---------------------------------------------------------------------------------------------------------------
 
 PROOFREADING = [
+    # Checked where both other readings disagreed with the edition and with each other
+    (311, "hear the marry,", "hear the many,"),                         # a broken n
+    (319, "recovery from anaesthesia,", "recovery from anæsthesis,"),
+    (321, "influence of the anaesthetic,", "influence of the anæsthetic,"),
+    (257, "of pænomena or", "of phenomena or"),                         # a speck by the h
+    (257, "number of phænomena.", "number of phenomena."),
     # two chapter headings the OCR left out
     (72, "Four-dimensional space. \"Temporal body\"", "## CHAPTER V\n\nFour-dimensional space. \"Temporal body\""),
     (252, "The intellectual method, objective knowledge.", "## CHAPTER XIX\n\nThe intellectual method, objective knowledge."),
@@ -541,6 +547,36 @@ def join_lines(b):
     return s
 
 
+def double_quotes(s):
+    """Curl the straight double quotes of one paragraph. A mark after a space, a dash, a bracket, an italic tag or the
+    start opens; one before a space or punctuation closes. The OCR sometimes spaces a mark on both sides
+    (`the " images " is`): that one is decided by whether a quotation is open."""
+    out, open_, i = [], False, 0
+    for m in re.finditer(r' *["“”] *', s):
+        before = s[:m.start()]
+        after = s[m.end():m.end() + 1]
+        spaced_before = m.group().startswith(" ") or not before or before[-1] in "(—[\x04\x01" or before.endswith("<i>")
+        spaced_after = m.group().endswith(" ") or not after or after in ".,;:!?)]—\x03" or s[m.end():].startswith("</i>")
+        if "“" in m.group() or "”" in m.group():        # curled already: keep it, and count it
+            opening = "“" in m.group()
+        elif re.search(r"[:;]$", s[:m.start()].rstrip()) and after.isupper():   # enquired : " Did
+            opening = True
+        elif spaced_before and not spaced_after:
+            opening = True
+        elif spaced_after and not spaced_before:
+            opening = False
+        else:
+            opening = not open_
+        out.append(s[i:m.start()])
+        if opening:
+            out.append((" " if m.group().startswith(" ") and before else "") + "“")
+        else:
+            out.append("”" + (" " if m.group().endswith(" ") and after not in ",;:!?)]" else ""))   # ". . ." keeps its space
+        open_, i = opening, m.end()
+    out.append(s[i:])
+    return "".join(out)
+
+
 def typeset(s):
     """Escape, then set quotation marks, apostrophes, dashes and spacing."""
     s = html.unescape(s)
@@ -556,11 +592,10 @@ def typeset(s):
     s = re.sub(r"\.\s?\.\s?\.", ". . .", s)
     s = s.replace("''", '"').replace("‘‘", "“").replace("’’", "”")
     # straight double quotes: opening after a space, a dash, a bracket or the start; closing otherwise
-    s = re.sub(r'(^|[\s(—\[\x04\x01])"\s*', lambda m: m.group(1) + "“", s)
-    s = s.replace('"', "”")
+    s = double_quotes(s)
     s = re.sub(r"“\s+", "“", s)
     s = re.sub(r"\s+”", "”", s)
-    s = re.sub(r"(^|[\s(—\[“\x04\x01])'", lambda m: m.group(1) + "‘", s)
+    s = re.sub(r"(^|[\s(—\[“\x04\x01]|<i>)'", lambda m: m.group(1) + "‘", s)
     s = s.replace("'", "’")
     s = re.sub(r"‘\s+", "‘", s)
     s = re.sub(r"\s+’(?=[\s,.;:—”)]|$)", "’", s)
@@ -592,6 +627,49 @@ def small_caps_opening(s):
         w = m.group(1)
         return f'<span class="sc">{w[0]}{w[1:].lower()}</span>' + s[m.end():]
     return s
+
+
+# Words the book prints in full capitals, not small capitals, for emphasis; these stay as they are
+FULL_CAPITALS = {"ABC", "THE WHOLE", "WHOLE", "ONE", "ASAT", "SAT", "MASTER", "THE MASTERS", "I SAW"}
+# Words that keep a capital letter inside a run of small capitals ("ADAM KADMON is HUMANITY")
+SC_PROPER = {"ADAM", "KADMON", "SPHYNX", "GOD", "I", "PAUL", "NIRVANA", "DIVINITY", "KINGDOM", "HEAVEN"}
+SC_QUOTED = {"A FULL MAN DOES NOT UNDERSTAND"}     # a run that starts a quoted sentence, after a colon
+SC_RUN = re.compile(r"(?<![\w’'&])[A-Z][A-Z’'-]*(?:(?:[ ,;:]+|—)[A-Z][A-Z’'-]*)*(?![\w’'])")
+
+
+def small_caps_runs(t):
+    """The book stresses words by setting them in small capitals ("THESE AXIOMS ARE UNTRUE …"); the OCR gives them
+    as capitals. Set each run of two or more capital letters as small capitals, keeping the capital that starts a
+    sentence and those of proper names. Single capital letters ("A is A"), Roman numerals and FULL_CAPITALS stay."""
+    parts = re.split(r"(<[^>]+>)", t)
+    seen = ""
+    for k, part in enumerate(parts):
+        if part.startswith("<"):
+            continue
+
+        def sc(m):
+            run = m.group()
+            letters = re.sub(r"[^A-Z]", "", run)
+            if (len(letters) < 2 or max(len(w) for w in re.findall(r"[A-Z]+", run)) < 2
+                    or re.fullmatch(r"[IVXLC]+(?:[—-][IVXLC]+)?", run) or run in FULL_CAPITALS):
+                return run
+            before = re.sub(r"<[^>]+>", "", seen + part[:m.start()])
+            start = (not before.strip() or re.search(r"[.!?][”’\"]?\s*[“‘\"]?$", before)
+                     or any(run.startswith(q) for q in SC_QUOTED))
+            words = re.split(r"([ ,;:—]+)", run)
+            out = []
+            for j, w in enumerate(words):
+                if j % 2 or not w:
+                    out.append(w)
+                elif w in SC_PROPER or (j == 0 and start):
+                    out.append(w[0] + w[1:].lower())
+                else:
+                    out.append(w.lower())
+            return f'<span class="sc">{"".join(out)}</span>'
+        parts[k] = SC_RUN.sub(sc, part)
+        seen += part
+    # "SELF-ELEMENTS", split at a line end, is one run
+    return re.sub(r'(<span class="sc">[^<]*)</span>-<span class="sc">', r"\1-", "".join(parts))
 
 
 def opens_text(text):
@@ -796,7 +874,7 @@ FIG_LAYOUT = {1: ("row", 26), 2: ("row", 36), 3: ("float", 30)}
 
 
 def figure(n, marks):
-    cap = (f'<p class="figure-caption"><span class="sc">Fig</span>. {FIG_CAPTION[n]}.</p>' if n in FIG_CAPTION else "")
+    cap = (f'<p class="figure-caption"><span class="sc">Fig</span>. {FIG_CAPTION[n]}</p>' if n in FIG_CAPTION else "")
     place, width = FIG_LAYOUT[n]
     return (f'<div class="figure {place}" id="fig{n}" style="width: {width}%">{marks}'
             f'<p class="figure-img"><img src="images/fig{n:02d}.png" alt="{html.escape(FIG_ALT[n])}"/></p>{cap}</div>')
@@ -856,6 +934,7 @@ def render_items(sec, first_word_caps=True, refs=None):
         after_display = False
         if first and first_word_caps:
             t = after_marks(t, small_caps_opening)
+        t = small_caps_runs(t)
         cls = " ".join(c for c, on in (("first", first), ("cont", cont), ("small-print", small_type)) if on)
         out.append(f'<p class="{cls}">{t}</p>' if cls else f"<p>{t}</p>")
         first = False
@@ -1021,8 +1100,156 @@ def table_doc(marks):
 # ---------------------------------------------------------------------------------------------------------------
 
 
+# The book's references to its own pages and chapters, which become links: (the text as built, the part that links,
+# the page or chapter it points to). References to other books' pages are left alone.
+REFERENCES = [
+    ("From chapter VIII onward", "chapter VIII", "VIII"),
+    ("In Chapter X an attempt", "Chapter X", "X"),
+    ("(see p. 70)", "p. 70", "70"),
+    ("(See table, p. 327.)", "p. 327", "327"),
+    ("See the comment 1, p. 321.", "p. 321", "321"),
+    ("See the comment 2, p. 321.", "p. 321", "321"),
+    ("See the comment 3, p. 322.", "p. 322", "322"),
+    ("See p. 292. Quotation", "p. 292", "292"),
+]
+
+
+def link_references(docs, chapters):
+    """Turn the book's references to its own pages and chapters into links; each must be found exactly once."""
+    page_file = {pid: f for f, x in docs.items() for pid in re.findall(r'id="p([^"]+)"', x)}
+    chapter_file = {c.roman: c.file for c in chapters}
+    for text, part, target in REFERENCES:
+        href = (f"{chapter_file[target]}" if target in chapter_file else f"{page_file[target]}#p{target}")
+        found = [f for f, x in docs.items() if x.count(text) == 1]
+        if len(found) != 1 or sum(x.count(text) for x in docs.values()) != 1:
+            sys.exit(f"REFERENCES: {text!r} is not in the book exactly once")
+        f = found[0]
+        docs[f] = docs[f].replace(text, text.replace(part, f'<a class="xref" href="{href}">{part}</a>', 1))
+
+
+# The Reader's Edition's index of the people and books the author quotes or discusses: (heading, the text that
+# names it). The book has no index; this one is new. A book's title is in italics.
+INDEX = [
+    ("Aristotle", r"Aristotle"),
+    ("Bacon, Francis", r"Bacon"),
+    ("Berkeley, George", r"Berkeley"),
+    ("Besant, Annie", r"Besant"),
+    ("<i>Bhagavad Gita</i>", r"Bhagavad[ -]Gita"),
+    ("Blavatsky, H. P.", r"Blavatsky"),
+    ("Blood, Benjamin Paul", r"Blood"),
+    ("Boehme, Jacob", r"Boehme"),
+    ("Bonola, Roberto", r"Bonola"),
+    ("Bragdon, Claude", r"Bragdon"),
+    ("Bucke, R. M.", r"Bucke"),
+    ("Buddha", r"Buddha"),
+    ("Carpenter, Edward", r"Carpenter"),
+    ("Chuang-Tzu", r"Chuang-[Tt]zu"),
+    ("Clement of Alexandria", r"Clement"),
+    ("Collins, Mabel", r"Mabel Collins"),
+    ("Copernicus", r"Copernicus"),
+    ("<i>Cosmic Consciousness</i> (Bucke)", r"(?<=“)Cosmic Consciousness|(?<=book )Cosmic Consciousness"),
+    ("<i>Critique of Pure Reason</i> (Kant)", r"Critique of Pure Reason|Pure Reason"),
+    ("Dante", r"Dante"),
+    ("Darwin, Charles", r"Darwin"),
+    ("Dionysius the Areopagite", r"Dionysius"),
+    ("Dorotheus, Abba", r"Dorotheus"),
+    ("Dostoyevsky, Fyodor", r"Dostoyevsky"),
+    ("<i>Dreams of a Ghost-seer</i> (Kant)", r"Ghost-seer"),
+    ("Euclid", r"Euclid"),
+    ("Fechner, G. T.", r"Fechner"),
+    ("Fichte, J. G.", r"Fichte"),
+    ("<i>Fourth Dimension, The</i> (Hinton)", r"(?<=“)The Fourth Dimension|(?<=book )The Fourth Dimension"),
+    ("Gauss, C. F.", r"Gauss"),
+    ("Goethe", r"Goethe"),
+    ("Hegel, G. W. F.", r"Hegel"),
+    ("Hinton, C. H.", r"Hinton"),
+    ("Homer", r"Homer"),
+    ("<i>Idiot, The</i> (Dostoyevsky)", r"The Idiot"),
+    ("James, William", r"James"),
+    ("Kant, Immanuel", r"Kant"),
+    ("<i>Koran</i>", r"Koran"),
+    ("Krishna", r"Krishna"),
+    ("Lao-Tzu", r"Lao-[Tt]zu"),
+    ("Leadbeater, C. W.", r"Leadbeater"),
+    ("<i>Light on the Path</i> (Mabel Collins)", r"Light on the Path"),
+    ("Lobachevsky, N. I.", r"Lobachevsk\w*"),
+    ("<i>Love of the Good, The</i> (the Philokalia)", r"Love of the Good"),
+    ("Mach, Ernst", r"Mach"),
+    ("Minkowsky, Hermann", r"Minkowsk\w*"),
+    ("Mohammed", r"Mohammed"),
+    ("<i>New Era of Thought, A</i> (Hinton)", r"Era of Thought"),
+    ("Newton, Isaac", r"Newton"),
+    ("Nietzsche, Friedrich", r"Nietzsche"),
+    ("Nordau, Max", r"Nordau"),
+    ("<i>Novum Organum</i> (Bacon)", r"Novum Organum"),
+    ("<i>Organon</i> (Aristotle)", r"Organon"),
+    ("Parmenides", r"Parmenides"),
+    ("Paul, the Apostle", r"Paul(?! Blood)"),
+    ("Plato", r"Plato"),
+    ("Plotinus", r"Plotinus"),
+    ("Pushkin, Alexander", r"Pushkin"),
+    ("Riemann, Bernhard", r"Riemann"),
+    ("Schopenhauer, Arthur", r"Schopenhauer"),
+    ("<i>Secret Doctrine, The</i> (Blavatsky)", r"Secret Doctrine"),
+    ("Simeon the New Theologian", r"Simeon"),
+    ("Spencer, Herbert", r"Spencer"),
+    ("Spinoza, Baruch", r"Spinoza"),
+    ("Tolstoy, Leo", r"Tolstoy"),
+    ("<i>Upanishads</i>", r"Upanishad\w*"),
+    ("Van Manen, Johan", r"Van Manen|Manen"),
+    ("<i>Varieties of Religious Experience, The</i> (James)", r"Varieties of Religious Experience"),
+    ("<i>Voice of the Silence, The</i> (Blavatsky)", r"Voice of the Silence"),
+    ("Whitman, Walt", r"Whitman"),
+    ("Wundt, Wilhelm", r"Wundt"),
+    ("<i>Zarathustra, Thus Spake</i> (Nietzsche)", r"Zarathustra"),
+]
+INDEXED = ["preface.xhtml", "introduction.xhtml", *[f"ch{n:02d}.xhtml" for n in range(1, 24)], "conclusion.xhtml"]
+
+
+def index_doc(docs):
+    """The index: for each entry, the pages it is named on, each a link to the page."""
+    pats = [(head, re.compile(r"(?<![\w-])(?:" + pat + r")(?![\w])")) for head, pat in INDEX]
+    hits = {head: [] for head, _ in INDEX}
+    for f in INDEXED:
+        x = docs[f]
+        notes = re.findall(r'<aside class="footnote".*?</aside>', x, flags=re.S)
+        x = re.sub(r'<section class="footnotes".*?</section>', "", x, flags=re.S)
+        x = re.sub(r'<div class="chapter-header">.*?</div>', "", x, flags=re.S)
+        texts = []
+        parts = re.split(r'<span class="pb" id="p([^"]+)"[^>]*></span>', x)
+        texts += [(parts[k], parts[k + 1]) for k in range(1, len(parts), 2)]
+        for n in notes:
+            texts.append((re.search(r'<span class="fn-page">\(p\. ([^)]+)\)</span>', n).group(1), n))
+        for label, t in texts:
+            plain = html.unescape(re.sub(r"<[^>]+>", "", t))
+            for head, pat in pats:
+                if pat.search(plain) and (label, f) not in hits[head]:
+                    hits[head].append((label, f))
+    out = [header("Reader’s Edition", "Index of Names and Works"),
+           '<p class="readers-note first">The book has no index. This one, new in the Reader’s Edition, lists the '
+           'people and books it quotes or discusses. The numbers are the pages of the 1922 edition; each one is a '
+           'link to its page.</p>']
+    letter = ""
+    for head, _ in sorted(INDEX, key=lambda e: re.sub(r"<[^>]+>", "", e[0]).lower()):
+        if not hits[head]:
+            sys.exit(f"INDEX: {head} is not in the book")
+        first = re.sub(r"<[^>]+>", "", head)[0].upper()
+        if first != letter:
+            letter = first
+            out.append(f'<h2 class="idx-letter" id="idx-{letter}">{letter}</h2>')
+        def order(hit):
+            label = hit[0]
+            if label.isdigit():
+                return (1, int(label))
+            vals = [{"i": 1, "v": 5, "x": 10, "l": 50, "c": 100}[c] for c in label]     # pp. xiv, xv, then 1, 2 …
+            return (0, sum(-v if i + 1 < len(vals) and v < vals[i + 1] else v for i, v in enumerate(vals)))
+        links = ", ".join(f'<a class="idx-link" href="{f}#p{label}">{label}</a>' for label, f in sorted(hits[head], key=order))
+        out.append(f'<p class="idx-entry">{head}, {links}</p>')
+    return page_doc("Index of Names and Works", "\n".join(out))
+
+
 # The Reader's Edition: its number (raise it for each release) and who prepared it
-EDITION, EDITION_YEAR, EDITOR = "1.3", "2026", "Daniel Stout II"
+EDITION, EDITION_YEAR, EDITOR = "1.4", "2026", "Daniel Stout II"
 REPO = "https://github.com/djstout/tertium-organum"
 
 
@@ -1042,8 +1269,10 @@ the author for this edition (see the <a href="preface.xhtml">Author’s Preface<
 printing, of April 1923.</p>
 <p>The text was read from the Internet Archive’s scan of the book (<i>tertiumorganumth0000pdou_o0p8</i>) and checked
 against two further readings of the same scan. The figures are cropped from the scan’s full-resolution page
-images, and the fold-out Table of the Four Forms is set as text. The 1922 page numbers are kept: your reader’s
-“go to page” uses them.</p>
+images, and the fold-out Table of the Four Forms is set as a table. The book’s italics and small capitals were
+found on the scan and are kept. The 1922 page numbers are kept too: your reader’s “go to page” uses them, and the
+book’s own references to its pages and chapters are links.</p>
+<p>The book has no index. The <a href="index.xhtml">Index of Names and Works</a> is new in this edition.</p>
 <p>The book is in the public domain in the United States. One of its translators died in 1973, so elsewhere it may
 still be in copyright.</p>""" + edition_credit())
 
@@ -1065,6 +1294,7 @@ def contents_page(chapters, sec):
     rows.append('<h2 class="toc-group">Back Matter</h2><ul class="toc-list">'
                 '<li><a href="conclusion.xhtml">Conclusion</a></li>'
                 '<li><a href="table.xhtml">Table of the Four Forms of the Manifestation of Consciousness</a></li>'
+                '<li><a href="index.xhtml">Index of Names and Works</a></li>'
                 '<li><a href="about.xhtml">About This Edition</a></li></ul>')
     return page_doc("Contents", header("Reader’s Edition", "Contents") + "\n".join(rows))
 
@@ -1077,6 +1307,7 @@ def nav_doc(chapters, page_targets):
         toc.append(f'<li><a href="{c.file}">{toc_line(c)}</a></li>')
     toc += ['<li><a href="conclusion.xhtml">Conclusion</a></li>',
             '<li><a href="table.xhtml">Table of the Four Forms</a></li>',
+            '<li><a href="index.xhtml">Index of Names and Works</a></li>',
             '<li><a href="about.xhtml">About This Edition</a></li>']
     plist = "\n".join(f'<li><a href="{f}#p{l}">{l}</a></li>' for l, f in page_targets)
     return f"""<?xml version="1.0" encoding="UTF-8"?>
@@ -1183,6 +1414,10 @@ def main():
     stats["footnotes"] += n
     docs["table.xhtml"] = table_doc("")
     docs["about.xhtml"] = about_page()
+    link_references(docs, chapters)
+    about = docs.pop("about.xhtml")
+    docs["index.xhtml"] = index_doc(docs)
+    docs["about.xhtml"] = about
 
     files = list(docs)
     images = (["cover.jpg"] if has_cover else []) + sorted(p.name for p in FIGURES.glob("*") if p.suffix in (".png", ".jpg"))

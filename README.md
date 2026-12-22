@@ -31,7 +31,7 @@ the 1922 second American edition from a scan, so you can read it comfortably on 
 | | |
 |---|---|
 | [**EPUB**](https://github.com/djstout/tertium-organum/releases/latest/download/Tertium.Organum.epub) | For a phone, tablet or e-reader: Apple Books, KOReader, Kobo, Moon+ Reader, ReadEra, Thorium and others. This is the edition at its best: footnotes pop up, and the contents, figures and the Table of the Four Forms are a tap away. |
-| [**PDF**](https://github.com/djstout/tertium-organum/releases/latest/download/Tertium.Organum.pdf) | For a computer, or for printing: 389 pages at 6 × 9 inches, with every link working. |
+| [**PDF**](https://github.com/djstout/tertium-organum/releases/latest/download/Tertium.Organum.pdf) | For a computer, or for printing: 394 pages at 6 × 9 inches, with every link working. |
 
 ### The original book
 
@@ -56,15 +56,18 @@ gathered at the end, and the Table of the Four Forms, a fold-out sheet in the bo
 
 - **The book's structure.** The 23 chapters, each with its summary, the author's preface, the translators'
   introduction and the conclusion, each a tap away from a linked contents list.
-- **The Table of the Four Forms.** The fold-out sheet, set as text you can read on a phone (one section per form),
-  with the scan of the original sheet beside it.
+- **The Table of the Four Forms.** The fold-out sheet, set as a table (turned on its side to fit a page), then form
+  by form for a phone, with the scan of the original sheet beside it.
+- **An index.** The book has none. A new Index of Names and Works lists the people and books it quotes or discusses,
+  from Aristotle to *Zarathustra*, each page number a link. The book's own references to its pages and chapters
+  ("see p. 70") are links too.
 - **The figures.** The book's two figures and Van Manen's drawing of a four-dimensional figure, cropped cleanly from the
   full-resolution scan, each with a description for screen readers.
 - **Footnotes that pop up.** All 55, linked both ways, including 30 the OCR missed or ran into the text.
 - **The 1922 page numbers.** Each original page is marked, and "go to page" in your reader uses the printed numbers,
   so you can cite the book or check the scan.
-- **The book's typography.** Its italics and the long quotations it sets in smaller type, both recovered from the
-  scan; the formulas of its "higher logic" on lines of their own; its towers of infinities (∞<sup>∞<sup>∞</sup></sup>).
+- **The book's typography.** Its italics, its small capitals and the long quotations it sets in smaller type, all
+  recovered from the scan; the formulas of its "higher logic" on lines of their own; its towers of infinities (∞<sup>∞<sup>∞</sup></sup>).
 - **A layout that adapts.** Your reader's font, size and day, sepia and dark modes are respected.
 
 ## How accurate is it?
@@ -73,12 +76,12 @@ The text comes from an AI reading (OCR) of the scan, made with ScanRead.AI. Ever
 independent readings of the same scan, the Internet Archive's OCR and Apple Vision, and every place where both
 disagreed with the edition was checked against the scan:
 
-- The corrections live in `scripts/build_epub.py`: 51 corrections checked against the scan in `PROOFREADING`, among
+- The corrections live in `scripts/build_epub.py`: 57 corrections checked against the scan in `PROOFREADING`, among
   them a dozen passages the OCR had silently left out (one of them most of p. 233), and words it had changed into
   commoner ones (*receipts* for Bucke's *recepts*, *millennium* for *millenniums*, *philosopher* for
   *philosophizer*).
 - [`proofreading/book-errors.md`](proofreading/book-errors.md) records the book's own misprints (*acount*, *whch*,
-  *fom the sun*), 30 of them. The OCR had corrected most without saying so; this edition keeps them as printed.
+  *fom the sun*), 30 of them, and the places checked where the readings disagree. The OCR had corrected most without saying so; this edition keeps them as printed.
 - [`proofreading/worklist.md`](proofreading/worklist.md), the word-by-word comparison, is at none.
 - The italics were found by measuring the slant of every word on the scan
   ([`proofreading/italics.md`](proofreading/italics.md)), and the small print by the spacing of its lines
@@ -125,6 +128,7 @@ scripts/
   find_italics.py      turns that into the list of italics
   find_small_print.py  the paragraphs in smaller type
   crop_figures.py      crops the figures and the fold-out table from the scan
+  make_release.py      builds, checks and publishes a GitHub release
   tools/               the Apple Vision helpers the scripts compile
 proofreading/    the worklist, the book's own mistakes, the Table of the Four Forms as checked, the italics and
                  small-print lists, and the scan readings

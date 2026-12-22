@@ -84,3 +84,4 @@ right. `scripts/find_ocr_errors.py` does not list them again.
 | Reading: entirely, p. 307 | Printed *entirely*. |
 | Reading: consciousness, p. 320 | Printed *consciousness*, with a broken *o*. |
 | Reading: oo, p. 250 | The readings take *∞<sup>∞</sup>* for two words. |
+| Reading: win, p. 224 | Printed *win*, with a broken *n*. |

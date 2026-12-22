@@ -1682,6 +1682,8 @@ Written by `scripts/find_italics.py` from the slant of each word on the scan (`s
 | 265 | 1 | The strange house is not my own | |
 | 265 | 1 | This house is my own | |
 | 265 | 1 | This is that | |
+| 265 | 1 | That is that | keep |
+| 265 | 1 | This is not that | keep |
 | 265 | 1 | This is this | |
 | 265 | 1 | a strange | |
 | 265 | 1 | houses | |
@@ -2160,7 +2162,7 @@ Written by `scripts/find_italics.py` from the slant of each word on the scan (`s
 | 318 | 1 | itself the genus, so soaks up and absorbs its opposite into itself | |
 | 318 | 1 | other | |
 | 318 | 3 | The | |
-| 319 | 1 | But at the moment of recovery from anaesthesia, then, before starting on life, I catch, so to speak | |
+| 319 | 1 | But at the moment of recovery from anæsthesis, then, before starting on life, I catch, so to speak | |
 | 319 | 1 | glimpse of my heels, a glimpse of the eternal process just in the act of | |
 | 320 | 1 | change his course, to bend | |
 | 320 | 4 | this | |
