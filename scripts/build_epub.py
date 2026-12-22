@@ -983,17 +983,31 @@ def four_forms():
     return cols
 
 
+def cell_html(text):
+    """A cell's text, with a line break wherever the sheet starts a new line (`<br>` in the table file)."""
+    return "<br/>".join(typeset(part.strip()) for part in text.split("<br>"))
+
+
 def table_doc(marks):
     cols = four_forms()
     out = [header("", "Table of the Four Forms of the Manifestation of Consciousness")]
-    out.append('<p class="readers-note first">In the book this table is a fold-out sheet at the end. Here it is '
-               'given form by form; a picture of the whole sheet follows.</p>')
+    out.append('<p class="readers-note first">In the book this table is a fold-out sheet at the end: a row for each '
+               'of the four forms, under ten headings. It is too wide for a page, so here it is turned on its side, '
+               'with a row for each heading and a column for each form. The same text follows form by form, '
+               'easier to read on a small screen, and then a picture of the sheet as printed.</p>')
     forms = ["First Form", "Second Form", "Third Form", "Fourth Form"]
+    short = ["1st Form", "2nd Form", "3rd Form", "4th Form"]
     if cols:
+        out.append('<div class="four-forms-wrap"><table class="four-forms">')
+        out.append("<thead><tr><th></th>" + "".join(f'<th scope="col">{f}</th>' for f in short) + "</tr></thead><tbody>")
+        for head, cells in cols:
+            out.append(f'<tr><th scope="row">{typeset(head)}</th>'
+                       + "".join(f"<td>{cell_html(c)}</td>" for c in cells) + "</tr>")
+        out.append("</tbody></table></div>")
         for i, name in enumerate(forms):
             out.append(f'<h2 class="section-heading" id="form{i + 1}">{name}</h2><dl class="four-forms">')
             for head, cells in cols:
-                out.append(f"<dt>{typeset(head)}</dt><dd>{typeset(cells[i]) if i < len(cells) else ''}</dd>")
+                out.append(f"<dt>{typeset(head)}</dt><dd>{cell_html(cells[i]) if i < len(cells) else ''}</dd>")
             out.append("</dl>")
     if (FIGURES / "four-forms.jpg").exists():
         out.append('<div class="figure" id="four-forms-scan"><p class="figure-img"><img src="images/four-forms.jpg" '
@@ -1008,7 +1022,7 @@ def table_doc(marks):
 
 
 # The Reader's Edition: its number (raise it for each release) and who prepared it
-EDITION, EDITION_YEAR, EDITOR = "1.2", "2026", "Daniel Stout II"
+EDITION, EDITION_YEAR, EDITOR = "1.3", "2026", "Daniel Stout II"
 REPO = "https://github.com/djstout/tertium-organum"
 
 

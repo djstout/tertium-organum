@@ -6,47 +6,47 @@ build sets it as text (scripts/build_epub.py, `four_forms`), with `<i>` where th
 Read from the ScanRead.AI OCR, then checked cell by cell against the full-resolution scan. The OCR had cut off the
 end of three cells (Forms of Actions 3, Morals 2, Different Beings 3), read "Spiritualistic philosophy" as "Spirits.
 Realistic philosophy", "world" as "word", "phenomenal" as "phenomena" and "Ecstatic" as "Estatic", and had none of
-the italics. Line-end hyphens are removed ("cosmical", "purposes", "Unfoldment"); "Co-ordination" keeps its hyphen.
+the italics. Where a cell starts a new line or paragraph, `<br>` marks it. Line-end hyphens are removed ("cosmical", "purposes", "Unfoldment"); "Co-ordination" keeps its hyphen.
 
 ## The Sense of Space and Time
 
 1. The sense of one-dimensional space. The world on the line. The line as space, everything else as time. Everything except things lying on this line is in motion.
 2. The sense of two-dimensional space. The world on the plane. The plane as space, everything else as time. Angles and curves as motions.
 3. The sense of three-dimensional space. The world in an infinite sphere. The <i>sphere</i> as space. Everything else as time. Phenomena as motions. A becoming and changing universe.
-4. The sense of four-dimensional space. Spatial sensation of time.
+4. The sense of four-dimensional space.<br>Spatial sensation of time.
 
 ## Psychology
 
 1. Appearance of the first sensation. Sensation a unit. Its division into two. The gradual evolution of sensations and the accumulation of remembrances concerning them.
 2. Perception. The expression of sensations by cries, sounds, motions. The absence of words and speech. Were there speech it would consist of substantives only.
-3. Concept. Words. Judgment. Syllogism. Reasoning. Speech. Written language. Allegory. Emotions.
-4. Self-consciousness. New sensations. Higher emotions. Expansion of concepts. Direct knowledge. Symbolism. Cosmic consciousness.
+3. Concept.<br>Words.<br>Judgment.<br>Syllogism.<br>Reasoning.<br>Speech.<br>Written language.<br>Allegory.<br>Emotions.
+4. Self-consciousness.<br>New sensations.<br>Higher emotions.<br>Expansion of concepts.<br>Direct knowledge.<br>Symbolism.<br>Cosmic consciousness.
 
 ## Logic
 
 1. The absence of thinking, or a <i>confused</i> thinking of the 2nd form.
-2. This is this. That is that. This is not that. The beginnings of logic. The logic of the uniqueness of each separate thing.
-3. A is A. A is not Not-A. Everything is either A or Not-A. Dualistic logic. A logic of antitheses. Syllogism.
-4. A is both A and Not-A. <i>Tat twam asi. Thou art that.</i> “Tertium Organum.” Logic of the unity of all.
+2. This is this.<br>That is that.<br>This is not that.<br>The beginnings of logic.<br>The logic of the uniqueness of each separate thing.
+3. A is A.<br>A is not Not-A.<br>Everything is either A or Not-A.<br>Dualistic logic.<br>A logic of antitheses.<br>Syllogism.
+4. A is both A and Not-A.<br><i>Tat twam asi. Thou art that.</i><br>“Tertium Organum.”<br>Logic of the unity of all.
 
 ## Mathematics
 
 1. The absence of numeration, or a <i>confused</i> numeration of the 2nd form.
-2. The comparison of <i>separate</i> visible objects or <i>separate</i> perceptions. The direct sensation of quantity. <i>Computation</i> within the limits of this sensation.
-3. Every magnitude is equal to itself. The part is less than the whole, etc. Finite and constant numbers. The geometry of Euclid.
-4. A magnitude can be not equal to itself. The part can be equal to the whole, etc. Metageometry. Mathematics of variable and infinite magnitudes.
+2. The comparison of <i>separate</i> visible objects or <i>separate</i> perceptions.<br>The direct sensation of quantity. <i>Computation</i> within the limits of this sensation.
+3. Every magnitude is equal to itself. The part is less than the whole, etc.<br>Finite and constant numbers. The geometry of Euclid.
+4. A magnitude can be not equal to itself. The part can be equal to the whole, etc.<br>Metageometry.<br>Mathematics of variable and infinite magnitudes.
 
 ## Forms of Actions
 
 1. Reflex, unconscious, responsive action to external irritation.
-2. Instinct. “Emotional” and expedient action without consciousness of results. Seeming consciousness. Inability to manipulate a lever.
+2. Instinct. “Emotional” and expedient action without consciousness of results. Seeming consciousness.<br>Inability to manipulate a lever.
 3. The consciousness of the purpose of actions performed. The <i>possibility</i> of a consciousness of results. The cause of actions in the outer world in impressions received from the outer world. The impossibility of independent actions without impulses coming from the outside.
-4. The starting of conscious actions. The starting of actions with the understanding of their cosmical meaning and purposes. The commencement of independent actions <i>proceeding from oneself</i>. Magic.
+4. The starting of conscious actions. The starting of actions with the understanding of their cosmical meaning and purposes. The commencement of independent actions <i>proceeding from oneself</i>.<br>Magic.
 
 ## Morals
 
 1. Unconscious actions (like the actions of a man asleep).
-2. The beginnings of the maternal, family, and tribal instincts. Laws of the life of the <i>species</i> as a condition of evolution. The unconscious submission to the “group soul” of the species manifesting through instincts.
+2. The beginnings of the maternal, family, and tribal instincts.<br>Laws of the life of the <i>species</i> as a condition of evolution. The unconscious submission to the “group soul” of the species manifesting through instincts.
 3. Logical and conventional division into good and evil. The submission to the group consciousness of the family, of the clan, of the tribe, of the nation, of humanity, of the class, of the party, of a custom, of a fashion, etc.
 4. The return to the law inside oneself. <i>A new conscience.</i> Emancipation from submission to the group-consciousness. The realization of oneself as an independent unit.
 
@@ -54,8 +54,8 @@ the italics. Line-end hyphens are removed ("cosmical", "purposes", "Unfoldment")
 
 1. Potential consciousness. Consciousness in a latent state—asleep. Consciousness as in sleep without dreams.
 2. Simple consciousness. “It pains me,” but the impossibility of saying, “I am conscious that it pains me.” The reflected state of consciousness. Vision as in dreams. The passive state of consciousness.
-3. The ability to think of one’s states of consciousness. The division of I and Not-I. Active consciousness. <i>The moment when further evolution can be conscious only.</i>
-4. The commencement of self-consciousness. Ecstatic states. Transitions to cosmic consciousness.
+3. The ability to think of one’s states of consciousness. The division of I and Not-I. Active consciousness.<br><i>The moment when further evolution can be conscious only.</i>
+4. The commencement of self-consciousness.<br>Ecstatic states.<br>Transitions to cosmic consciousness.
 
 ## Forms of Knowledge
 
