@@ -1,0 +1,39 @@
+74
+TERTIUM ORGANUM
+"Dimensions" play here a very strange rôle. If we designate
+them by the algebraic symbols a, b and c, they have the character
+of counterfeit credit bills. For this a, b and c it is impossible to
+substitute any real magnitudes which are capable of expressing the
+correlations of dimensions.
+Usually dimensions are represented by powers: the first, the
+second, the third; that is, if a line is called a, then a square, the
+sides of which are equal to this line, is called a*, and a cube, the
+face of which is equal to this square, is called a.
+This among other things gave Hinton the foundation on which
+he constructed his theory of tesseracts, four-dimensional solids—a*.
+But this is pure fantasy. First of all, because the representation
+of "dimensions" by powers is entirely conditional. It is possible
+to represent all powers on a line. For example, take the segment of
+a line equal to five millimetres; then a segment equal to twenty-
+five millimetres will be the square of it, i. e., a and a segment of
+one hundred and twenty-five millimetres will be the cubea.
+How shall we understand that mathematics does not feel dimen-
+sions—that it is impossible to express mathematically the difference
+between dimensions?
+It is possible to understand and explain it by one thing only—
+namely, that this difference does not exist.
+We really know that all three dimensions are in substance iden-
+tical, that it is possible to regard each of the three dimensions
+either as following the sequence, the furst, the second, the third, or
+the other way about. This alone proves that dimensions are not
+mathematical magnitudes. All the real properties of a thing can
+be expressed mathematically as quantities, i. e., numbers, showing
+the relation of these properties to other properties.
+But in the matter of dimensions it is as if mathematics sees
+more than we do, or farther than we do, through some boundaries
+which arrest us but not it—and sees that no realities whatever cor-
+respond to our concepts of dimensions.
+If the three dimensions really corresponded to three powers, then
+we should have the right to say that only these three powers refer
+to geometry, and that all the other higher powers, beginning with
+the fourth, lie beyond geometry.

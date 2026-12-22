@@ -1,0 +1,37 @@
+250 TERTIUM ORGANUM
+change, the finite number cannot be equal to itself. But here we
+see how, changing, the transfinite number remains equal to itself.
+After all, transfinite numbers are entirely real. We can find
+examples corresponding to the expression OO and even 0O™ and
+0000° in our world.
+Let us take a line—any segment of a line. We know that the
+number of points on this line is equal to infinity, for a point has
+no dimension. If our segment is equal to one inch, and beside it
+we shall imagine a segment a mile long, then in the little segment
+each point will correspond to a point in the large one. The number
+of points in a segment one inch long is infinite. The number
+of points in a segment one mile long is also infinite. We get
+CO = W.
+Let us now imagine a square, one side of which is a given seg-
+ment, a. The number of lines in a square is infinite. The number
+of points in each line is infinite. Consequently, the number of
+points in a square is equal to infinity multiplied by itself an infinite
+number of times 00%, This magnitude is undoubtedly infinitely
+greater than the first one: 00, and at the same time they are equal,
+as all infinite magnitudes are equal, because, if there be an infinity,
+then it is one, and cannot change.
+Upon the square a’, let us construct a cube. This cube consists
+of an infinite number of squares, just as a square consists of an
+infinite number of lines, and a line of an infinite number of points.
+Consequently, the number of points in the cube, a® is equal to
+0000, this expression is equal to the expression 00M and oO,
+i. e., this means that an infinity continues to grow, remaining at the
+same time unchanged.
+Thus in transfinite numbers, we see that two magnitudes equal
+separately to a third, can be not equal to each other. Generally
+speaking, we see that the fundamental axioms of our mathematics
+do not work there, are not there valid. We have therefore a full
+right to establish the law, that the fundamental axioms of mathe-
+matics enumerated above are not applicable to transfinite num-
+bers, but are applicable and valid only for finite numbers.
+We may also say that the fundamental axioms of our mathe-

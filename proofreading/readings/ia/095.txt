@@ -1,0 +1,37 @@
+NON-EUCLIDIAN GEOMETRY 75
+But even this is denied us. The representation of dimensions by
+powers is perfectly arbitrary.
+More accurately, geometry, from the standpoint of mathematics,
+is an artificial system for the solving of problems based on con-
+ditional data, deduced, probably, from the properties of our psy-
+che.
+The system of investigation of “higher space” Hinton calls meta-
+geometry, and with metageometry he connects the names of Lo-
+bachevsky, Gauss, and other investigators of non-Euclidian geometry.
+We shall now consider in what relation the questions touched
+upon by us stand to the theories of these scientists.
+Hinton deduces his ideas from Kant and Lobachevsky.
+Others, on the contrary, place Kant’s ideas in opposition to those
+of Lobachevsky. Thus Roberto Bonola, in Non-Euclidian Geome-
+try, declares that Lobachevsky’s conception of space is contrary to
+that of Kant. He says:
+The Kantian doctrine considered space as a subjective intuition, a
+necessary presupposition of every experience. Lobachevsky’s doctrine was
+rather allied to sensualism and the current empiricism, and compelled ge-
+ometry to take its place again among the experienced sciences.*
+Which of these views is true, and in what relation do Lobachevy-
+sky’s ideas stand to our problem? The correct answer to this ques-
+tion is: in no relation. Non-Euclidian geometry is not metageom-
+etry, and non-Euclidian geometry stands in the same relation to
+metageometry as Euclidian geometry itself.
+The results of non-Euclidian geometry, which have submitted
+the fundamental axioms of Euclid to a revaluation, and which
+have found the most complete expression in the works of Bolyai,
+Gauss, and Lobachevsky, are embraced in the formula: ;
+The axioms of a given geometry express the properties of a given
+space.
+Thus geometry on the plane accepts all three Euclidian axioms,
+Tee:
+1. A straight line is the shortest distance between two points.
+* Roberto Bonola, ‘“Non-Euclidian Geometry.” The Open Court Publishing Co.,
+Chicago, 1912, pp. 92, 93.

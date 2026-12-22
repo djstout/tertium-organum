@@ -1,0 +1,36 @@
+THE AXIOMS OF LOGIC
+247
+duced by us from the observation of the phenomena of our world.
+Generalizing our observations, we gradually discovered those rela-
+tions which we called the fundamental laws of the world.
+In logic, these fundamental laws are included in the axioms of
+Aristotle and of Bacon.
+A is A.
+(That which was A will be A.)
+A is not Not-A.
+(That which was Not-A will be Not-A.)
+Everything is either A orNot-A.
+Everything will be either A or Not-A.
+Thelogic of Aristotle and Bacon, developed and supplemented
+by their many followers, deals with concepts only.
+Logos, the word, is the object of logic. An idea, in order to be-
+come the object of logical reasoning, in order to be subjected to the
+laws of logic, must be expressed in a word. That which cannot
+be expressed in a word cannot enter into a logical system. More-
+over a word can enter into a logical system, can be subjected to
+logical laws, only as a concept.
+At the same time we know very well that not everything can be
+expressed in words. In our life and in our feelings there is much
+that cannot be expressed in concepts. Thus it is clear that even at
+the present moment, at the present stage of our development, not
+everything canbe entirely logical for us. There are many things
+which in their substance are outside of logic altogether. This in-
+cludes the entire region of feelings, emotions, religion. All art is
+just one entire illogicality; and as we shall presently see, mathe-
+matics, the most exact of sciences, is entirely illogical.
+If we compare the axioms of the logic of Aristotle and of Bacon
+with the axioms of mathematics as it is commonly known, we find
+between them complete similarity.
+The axioms of logic,
+A is A.
+A is not Not-A.

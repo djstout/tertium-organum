@@ -1,0 +1,39 @@
+SPACE RELATIONS
+35
+We learn what cannot be in four-dimensional space, and this
+permits us to set forth what can be there.
+In his book, The Fourth Dimension, Hinton makes an interest-
+ing statement concerning the method by which wemay approach
+the problem of higher dimensions. He says:
+Our space itself bears within it relations through which we can establish
+relations to other (higher) spaces.
+For within space are given the conception of point and line, line and
+plane, which really involve the relation of space to a higher space.
+Let us consider these relations within our space, and see what
+conclusions we can derive from their investigation.
+We know that our geometry regards the line as a tracing of the
+movement of a point; the surface as a tracing of the movement
+of a line; and the solid as a tracing of the movement of a surface.
+On these premises we put to ourselves this question: Is it not possi-
+ble to regard the "four-dimensional body" as a tracing of the move-
+ment of a three-dimensional body?
+But what is this movement, and in what direction?
+The point, moving in space, and leaving the tracing of its move-
+ment, a line, moves in a direction not contained in it, because in a
+point there is no direction whatsoever.
+The line, moving in space, and leaving the tracing of its move-
+ment, the surface, moves in a direction not contained in it because,
+moving in a direction contained in it, a line will continue to be a
+line.
+The surface, moving in space, and leaving a tracing of its move-
+ment, the solid, moves also in a direction not contained in it. If
+it should move otherwise, it would remain always the surface. In
+order to leave a tracing of itself as a "solid," or three-dimensional
+figure, it must set off from itself, move in a direction which in itself
+it has not.
+In analogy with all this, the solid, in order to leave as the tracing
+of its movement, the four-dimensional figure (hypersolid) shall
+move in a direction not confined in it; or in other words it shall
+come out of itself, set off from itself, move in a direction which
+is not present in it. Later on it will be shown in what manner we
+shall understand this.
