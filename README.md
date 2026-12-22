@@ -28,14 +28,14 @@ the 1922 second American edition from a scan, so you can read it comfortably on 
 
 ### The Reader's Edition
 
-| | |
+| File | Description |
 |---|---|
 | [**EPUB**](https://github.com/djstout/tertium-organum/releases/latest/download/Tertium.Organum.epub) | For a phone, tablet or e-reader: Apple Books, KOReader, Kobo, Moon+ Reader, ReadEra, Thorium and others. This is the edition at its best: footnotes pop up, and the contents, figures and the Table of the Four Forms are a tap away. |
 | [**PDF**](https://github.com/djstout/tertium-organum/releases/latest/download/Tertium.Organum.pdf) | For a computer, or for printing: 394 pages at 6 × 9 inches, with every link working. |
 
 ### The original book
 
-| | |
+| File | Description |
 |---|---|
 | [**PDF**](https://archive.org/download/tertiumorganumth0000pdou_o0p8/tertiumorganumth0000pdou_o0p8.pdf) | The 1922 edition as scanned, page by page, fold-out table included. Use it to check anything in this edition. |
 
