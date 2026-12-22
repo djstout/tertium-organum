@@ -1,6 +1,6 @@
 # Plan: Tertium Organum — Reader's Edition
 
-Folder: `~/Projects/Tertium Organum`. Modelled on An Experiment with Time, which is modelled on Stout & Allied Families.
+Folder: `~/Projects/Readers Editions/Tertium Organum`. Modelled on An Experiment with Time, which is modelled on Stout & Allied Families.
 
 ## Decisions
 - Edition: the 1922 second American edition (New York: Alfred A. Knopf), "authorized and revised": the 1920
