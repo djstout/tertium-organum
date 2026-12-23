@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Typeset the Reader's Edition as a PDF: a 6 × 9 inch book with page numbers, running heads, a contents page with
+"""Typeset the Anamnesis Edition as a PDF: a 6 × 9 inch book with page numbers, running heads, a contents page with
 page numbers, and every footnote and index link working inside the PDF.
 
     python3 scripts/build_pdf.py      # reads the built EPUB, writes build/Tertium Organum.pdf
@@ -106,7 +106,7 @@ def main():
 <html lang="en"><head><meta charset="utf-8"/>
 <title>Tertium Organum</title>
 <meta name="author" content="P. D. Ouspensky"/>
-<meta name="description" content="Second edition (1929), Reader's Edition"/>
+<meta name="description" content="Second edition (1929), Anamnesis Edition"/>
 <style>{css}</style><style>{PRINT_CSS}</style></head>
 <body>
 {chr(10).join(sections)}

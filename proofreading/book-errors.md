@@ -4,7 +4,7 @@ Every row was checked against the scan (`original/Tertium Organum (1922, 2nd Ame
 
 ## Kept as printed
 
-Misprints in the 1923 printing of the 1922 edition. The Reader's Edition keeps them: it is a record of the book.
+Misprints in the 1923 printing of the 1922 edition. The Anamnesis Edition keeps them: it is a record of the book.
 The OCR had corrected most of them without saying so; `MISPRINTS` in `scripts/build_epub.py` puts them back, and
 setting `KEEP_MISPRINTS` to `False` there prints the corrected forms instead.
 

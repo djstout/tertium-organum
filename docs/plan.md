@@ -1,4 +1,4 @@
-# Plan: Tertium Organum — Reader's Edition
+# Plan: Tertium Organum — Anamnesis Edition
 
 Folder: `~/Projects/Readers Editions/Ouspensky - Tertium Organum (1922)`. Modelled on An Experiment with Time, which is modelled on Stout & Allied Families.
 

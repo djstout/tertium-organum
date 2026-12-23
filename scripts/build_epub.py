@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Reader's Edition EPUB of *Tertium Organum* (P. D. Ouspensky, second American edition, 1922).
+"""Build the Anamnesis Edition EPUB of *Tertium Organum* (P. D. Ouspensky, second American edition, 1922).
 
     python3 scripts/build_epub.py      # writes build/Tertium Organum.epub
 
@@ -1076,7 +1076,7 @@ def render_signed(sec):
 def title_page(sec):
     marks = typeset("".join(sec.pending))
     return page_doc("Tertium Organum", f"""<div class="title-page" epub:type="titlepage">{marks}
-  <p class="edition-tag">1922 · Reader’s Edition</p>
+  <p class="edition-tag">1922 · Anamnesis Edition</p>
   <h1 class="book-title">Tertium<br/>Organum</h1>
   <p class="book-subtitle">The Third Canon of Thought<br/>A Key to the Enigmas of the World</p>
   <hr class="ornament-rule"/>
@@ -1086,7 +1086,7 @@ def title_page(sec):
   with an introduction by Claude Bragdon</p>
   <p class="book-author-sub">Second American Edition, Authorized and Revised</p>
   <p class="colophon-small">New York: Alfred A. Knopf · 1922</p>
-  <p class="colophon-small">Reader’s Edition {EDITION} · Prepared by {EDITOR}</p>
+  <p class="colophon-small">Anamnesis Edition {EDITION} · Prepared by {EDITOR}</p>
   <p class="colophon-note">Copyright, 1920, by Manas Press. Copyright, 1922, by Claude Bragdon.
   Published, September, 1922. Second Printing, April, 1923.</p>
 </div>""")
@@ -1201,7 +1201,7 @@ def link_references(docs, chapters):
         docs[f] = docs[f].replace(text, text.replace(part, f'<a class="xref" href="{href}">{part}</a>', 1))
 
 
-# The Reader's Edition's index of the people and books the author quotes or discusses: (heading, the text that
+# The Anamnesis Edition's index of the people and books the author quotes or discusses: (heading, the text that
 # names it). The book has no index; this one is new. A book's title is in italics.
 INDEX = [
     ("Aristotle", r"Aristotle"),
@@ -1299,8 +1299,8 @@ def index_doc(docs):
             for head, pat in pats:
                 if pat.search(plain) and (label, f) not in hits[head]:
                     hits[head].append((label, f))
-    out = [header("Reader’s Edition", "Index of Names and Works"),
-           '<p class="readers-note first">The book has no index. This one, new in the Reader’s Edition, lists the '
+    out = [header("Anamnesis Edition", "Index of Names and Works"),
+           '<p class="readers-note first">The book has no index. This one, new in the Anamnesis Edition, lists the '
            'people and books it quotes or discusses. The numbers are the pages of the 1922 edition; each one is a '
            'link to its page.</p>']
     letter = ""
@@ -1322,22 +1322,22 @@ def index_doc(docs):
     return page_doc("Index of Names and Works", "\n".join(out))
 
 
-# The Reader's Edition: its number (raise it for each release) and who prepared it
-EDITION, EDITION_YEAR, EDITOR = "1.5", "2026", "Daniel Stout II"
+# The Anamnesis Edition: its number (raise it for each release) and who prepared it
+EDITION, EDITION_YEAR, EDITOR = "1.6", "2026", "Daniel Stout II"
 REPO = "https://github.com/djstout/tertium-organum"
 
 
 def edition_credit():
     """The section that says which edition this is, who prepared it, and where to find the latest version."""
     return (f'<h2 class="section-heading">This Edition</h2>'
-            f'<p class="first">Reader’s Edition {EDITION}, {EDITION_YEAR}. Prepared by {EDITOR}.</p>'
+            f'<p class="first">Anamnesis Edition {EDITION}, {EDITION_YEAR}. Prepared by {EDITOR}.</p>'
             f'<p>The latest version, the scan it was made from and the scripts that build it are at '
             f'<a href="{REPO}">{REPO.removeprefix("https://")}</a>, where you can also report a mistake.</p>')
 
 
 def about_page():
     return page_doc("About This Edition", header("", "About This Edition") + """
-<p class="first">This Reader’s Edition follows the second American edition of <i>Tertium Organum</i>, published by
+<p class="first">This Anamnesis Edition follows the second American edition of <i>Tertium Organum</i>, published by
 Alfred A. Knopf in New York in 1922: the 1920 translation by Nicholas Bessaraboff and Claude Bragdon, revised with
 the author for this edition (see the <a href="preface.xhtml">Author’s Preface</a>). The copy scanned is the second
 printing, of April 1923.</p>
@@ -1371,7 +1371,7 @@ def contents_page(chapters, sec):
                 '<li><a href="table.xhtml">Table of the Four Forms of the Manifestation of Consciousness</a></li>'
                 '<li><a href="index.xhtml">Index of Names and Works</a></li>'
                 '<li><a href="about.xhtml">About This Edition</a></li></ul>')
-    return page_doc("Contents", header("Reader’s Edition", "Contents") + "\n".join(rows))
+    return page_doc("Contents", header("Anamnesis Edition", "Contents") + "\n".join(rows))
 
 
 def nav_doc(chapters, page_targets):
@@ -1429,7 +1429,7 @@ def opf(files, images, has_cover):
 <meta refines="#editor" property="role" scheme="marc:relators">edt</meta>
 <dc:language>en</dc:language>
 <dc:date>1922</dc:date>
-<dc:publisher>Reader's Edition</dc:publisher>
+<dc:publisher>Anamnesis Edition</dc:publisher>
 <dc:description>The Third Canon of Thought: A Key to the Enigmas of the World. The second American edition (New York: Alfred A. Knopf, 1922), rebuilt from a scan.</dc:description>
 <dc:source>https://archive.org/details/tertiumorganumth0000pdou_o0p8</dc:source>
 <meta property="dcterms:modified">{modified}</meta>

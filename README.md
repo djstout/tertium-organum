@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="artwork/cover.jpg" alt="Cover of the Reader's Edition: Tertium Organum, by P. D. Ouspensky, 1922" width="260">
+  <img src="artwork/cover.jpg" alt="Cover of the Anamnesis Edition: Tertium Organum, by P. D. Ouspensky, 1922" width="260">
 </p>
 
 <h1 align="center">Tertium Organum</h1>
@@ -7,12 +7,12 @@
 <p align="center">
   <em>by P. D. Ouspensky, translated by Nicholas Bessaraboff and Claude Bragdon<br>
   second American edition (New York: Alfred A. Knopf, 1922)</em><br>
-  A Reader's Edition for phones, e-readers and print
+  An Anamnesis Edition for phones, e-readers and print
 </p>
 
 <p align="center">
-  <a href="https://github.com/djstout/tertium-organum/releases/latest/download/Tertium.Organum.epub"><b>Reader's Edition EPUB</b></a> ·
-  <a href="https://github.com/djstout/tertium-organum/releases/latest/download/Tertium.Organum.pdf"><b>Reader's Edition PDF</b></a><br>
+  <a href="https://github.com/djstout/tertium-organum/releases/latest/download/Tertium.Organum.epub"><b>Anamnesis Edition EPUB</b></a> ·
+  <a href="https://github.com/djstout/tertium-organum/releases/latest/download/Tertium.Organum.pdf"><b>Anamnesis Edition PDF</b></a><br>
   <a href="https://archive.org/download/tertiumorganumth0000pdou_o0p8/tertiumorganumth0000pdou_o0p8.pdf">Original book (PDF)</a> ·
   <a href="https://github.com/djstout/tertium-organum/releases">All releases</a>
 </p>
@@ -26,7 +26,7 @@ the 1922 second American edition from a scan, so you can read it comfortably on 
 
 ## Downloads
 
-### The Reader's Edition
+### The Anamnesis Edition
 
 | File | Description |
 |---|---|
