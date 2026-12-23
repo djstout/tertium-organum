@@ -17,6 +17,8 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+from PIL import Image
+
 ROOT = Path(__file__).resolve().parent.parent
 OCR = ROOT / "original" / "Tertium Organum (1922, 2nd American ed.) - OCR.md"
 FIGURES = ROOT / "artwork" / "figures"
@@ -1323,7 +1325,7 @@ def index_doc(docs):
 
 
 # The Anamnesis Edition: its number (raise it for each release) and who prepared it
-EDITION, EDITION_YEAR, EDITOR = "1.6", "2026", "Daniel Stout II"
+EDITION, EDITION_YEAR, EDITOR = "1.7", "2026", "Daniel Stout II"
 REPO = "https://github.com/djstout/tertium-organum"
 
 
@@ -1454,6 +1456,20 @@ def opf(files, images, has_cover):
 """
 
 
+def with_dimensions(doc):
+    """Give every image its width and height, which KOReader needs to lay out a page before the image loads."""
+    def add(m):
+        tag = m.group(0)
+        src = re.search(r'src="images/([^"]+)"', tag)
+        if " width=" in tag or not src:
+            return tag
+        name = src.group(1)
+        with Image.open(COVER if name == "cover.jpg" else FIGURES / name) as im:
+            w, h = im.size
+        return tag.replace("<img ", f'<img width="{w}" height="{h}" ', 1)
+    return re.sub(r"<img [^>]*>", add, doc)
+
+
 def main():
     pages = load_pages()
     build_vocab(pages)
@@ -1499,6 +1515,10 @@ def main():
 
     OUT.parent.mkdir(exist_ok=True)
     tmp = OUT.with_suffix(".tmp.epub")
+    docs = {f: with_dimensions(d) for f, d in docs.items()}
+    # page markers that open a document go inside a block: no bare <span> directly in <body> (CREngine)
+    docs = {f: re.sub(r'(<body>\s*)((?:<span class="pb"[^>]*></span>\s*)+)', r'\1<div class="pb-group">\2</div>', d)
+            for f, d in docs.items()}
     with zipfile.ZipFile(tmp, "w") as z:
         z.writestr(zipfile.ZipInfo("mimetype"), "application/epub+zip", compress_type=zipfile.ZIP_STORED)
         z.writestr("META-INF/container.xml", """<?xml version="1.0" encoding="UTF-8"?>

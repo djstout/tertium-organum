@@ -60,11 +60,11 @@ def main():
             fig = region.crop((max(0, ink[0] - pad), max(0, ink[1] - pad),
                                min(region.width, ink[2] + pad), min(region.height, ink[3] + pad)))
             fig = whiten(fig, 135)          # (the back of the page shows through faintly)
-            fig.save(OUT / f"{name}.png", optimize=True)
+            fig.convert("RGB").save(OUT / f"{name}.png", optimize=True)    # RGB: KOReader shows grayscale as a blank box
             print(f"{name}: scan page {pdf}, {fig.width} × {fig.height}")
         table = page_image(z, TABLE_PAGE, tmp)
         table = whiten(table, 150).resize((table.width * 2 // 3, table.height * 2 // 3), Image.LANCZOS)
-        table.save(OUT / "four-forms.jpg", quality=80, optimize=True)
+        table.convert("RGB").save(OUT / "four-forms.jpg", quality=80, optimize=True, progressive=False, subsampling=0)
         print(f"four-forms: scan page {TABLE_PAGE}, {table.width} × {table.height}")
 
 
