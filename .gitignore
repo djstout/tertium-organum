@@ -7,5 +7,6 @@ build/*.tmp.epub
 # tertiumorganumth0000pdou_o0p8 (tertiumorganumth0000pdou_o0p8_jp2.zip). Used only for close-up crops.
 original/*page images.zip
 
-# The typeset PDF, rebuilt from the EPUB
+# The typeset PDF and the Kindle MOBI, rebuilt from the EPUB
 build/*.pdf
+build/*.mobi

@@ -12,7 +12,8 @@
 
 <p align="center">
   <a href="https://github.com/djstout/tertium-organum/releases/latest/download/Tertium.Organum.epub"><b>Anamnesis Edition EPUB</b></a> ·
-  <a href="https://github.com/djstout/tertium-organum/releases/latest/download/Tertium.Organum.pdf"><b>Anamnesis Edition PDF</b></a><br>
+  <a href="https://github.com/djstout/tertium-organum/releases/latest/download/Tertium.Organum.pdf"><b>Anamnesis Edition PDF</b></a> ·
+  <a href="https://github.com/djstout/tertium-organum/releases/latest/download/Tertium.Organum.mobi"><b>Kindle MOBI</b></a><br>
   <a href="https://archive.org/download/tertiumorganumth0000pdou_o0p8/tertiumorganumth0000pdou_o0p8.pdf">Original book (PDF)</a> ·
   <a href="https://github.com/djstout/tertium-organum/releases">All releases</a>
 </p>
@@ -32,6 +33,7 @@ the 1922 second American edition from a scan, so you can read it comfortably on 
 |---|---|
 | [**EPUB**](https://github.com/djstout/tertium-organum/releases/latest/download/Tertium.Organum.epub) | For a phone, tablet or e-reader: Apple Books, KOReader, Kobo, Moon+ Reader, ReadEra, Thorium and others. This is the edition at its best: footnotes pop up, and the contents, figures and the Table of the Four Forms are a tap away. |
 | [**PDF**](https://github.com/djstout/tertium-organum/releases/latest/download/Tertium.Organum.pdf) | For a computer, or for printing: 394 pages at 6 × 9 inches, with every link working. |
+| [**MOBI**](https://github.com/djstout/tertium-organum/releases/latest/download/Tertium.Organum.mobi) | For a Kindle: its web browser downloads this file straight to the Kindle (a Kindle's browser will not download an EPUB). It reads like the EPUB, with the same links and notes. |
 
 ### The original book
 
